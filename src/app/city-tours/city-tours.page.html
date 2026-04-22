@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" mode="md"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ ui('pageTitle') }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ct-page" [fullscreen]="true">
+  <div class="pad" *ngIf="loading">{{ ui('loading') }}</div>
+  <div class="pad" *ngIf="!loading && error">{{ error }}</div>
+
+  <ng-container *ngIf="!loading && !error">
+    <div class="top">
+      <div class="loc">
+        <div class="loc-title">{{ city || 'Sehir' }} <span *ngIf="town">/ {{ town }}</span></div>
+        <div class="loc-sub">{{ ui('selectHint') }}</div>
+      </div>
+      <button class="refresh" type="button" (click)="load()">{{ ui('refresh') }}</button>
+    </div>
+
+    <div class="empty" *ngIf="!(items || []).length">
+      {{ ui('empty') }}
+    </div>
+
+    <div class="list">
+      <div class="card" *ngFor="let it of items" (click)="toggleSelect(it)" [class.selected]="isSelected(it._id)">
+        <div class="img" [style.backgroundImage]="it.imageUrl ? 'url(' + resolveUrl(it.imageUrl) + ')' : ''" [class.has]="it.imageUrl"></div>
+        <div class="body">
+          <div class="title">{{ t(it.title) || 'Gezilecek yer' }}</div>
+          <div class="meta">
+            <button
+              class="select-btn"
+              type="button"
+              (click)="$event.stopPropagation(); toggleSelect(it)">
+              <ion-icon [name]="isSelected(it._id) ? 'checkbox' : 'square-outline'"></ion-icon>
+              <span>{{ isSelected(it._id) ? ui('remove') : ui('select') }}</span>
+            </button>
+            <div class="meta-right">
+              <span class="dur">{{ formatDuration(it.visitDurationMinutes) }}</span>
+              <span class="chip" *ngIf="it.town">{{ it.town }}</span>
+            </div>
+          </div>
+          <div class="desc" *ngIf="t(it.description)">{{ t(it.description) }}</div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</ion-content>
+
+<ion-footer class="sticky-cta" *ngIf="!loading && !error">
+  <div class="cta-row">
+    <div class="sum">
+      <div class="sum-top">{{ selectedCount() }} {{ ui('selectedSummary') }}</div>
+      <div class="sum-sub">{{ ui('total') }}: {{ formatDuration(totalMinutes()) }}</div>
+    </div>
+    <button class="cta" type="button" [disabled]="!selectedCount()" (click)="createTour()">{{ ui('createTour') }}</button>
+  </div>
+</ion-footer>

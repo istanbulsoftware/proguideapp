@@ -1,0 +1,78 @@
+﻿<ion-content [fullscreen]="true" class="acc">
+  <div class="title">{{ 'account.title' | translate }}</div>
+
+
+
+  <div class="profile-card">
+    <div class="avatar">{{ (me?.fullName || me?.email || '?').charAt(0) }}</div>
+    <div class="who">
+      <div class="name">{{ me?.fullName || ('account.defaultUser' | translate) }}</div>
+      <div class="mail">{{ me?.email || '-' }}</div>
+    </div>
+  </div>
+
+  <div class="hint" *ngIf="loading">{{ 'common.loading' | translate }}</div>
+
+  <div class="section" *ngIf="!loading">
+    <div class="sec-title">{{ 'account.sections.info' | translate }}</div>
+    <button class="row-btn" type="button" (click)="openEditProfile()">
+      <span>{{ 'account.actions.editProfile' | translate }}</span>
+      <span class="arrow">›</span>
+    </button>
+    <button class="row-btn" type="button" (click)="openPassword()">
+      <span>{{ 'account.actions.changePassword' | translate }}</span>
+      <span class="arrow">›</span>
+    </button>
+  </div>
+
+  <div class="section" *ngIf="!loading">
+    <div class="sec-title">{{ 'account.sections.app' | translate }}</div>
+    <button class="row-btn" type="button" (click)="openFavorites()">
+      <span>{{ 'account.actions.favorites' | translate }}</span>
+      <span class="arrow">›</span>
+    </button>
+    <button class="row-btn" type="button" (click)="openPoints()">
+      <span>{{ 'account.actions.points' | translate }}</span>
+      <span class="arrow">›</span>
+    </button>
+    <button class="row-btn" type="button" (click)="openSupport()">
+      <span class="row-main">
+        <span>{{ 'account.actions.support' | translate }}</span>
+        <span class="row-badge" *ngIf="supportUnreadCount > 0">{{ supportUnreadCount }}</span>
+      </span>
+      <span class="arrow">›</span>
+    </button>
+    
+  </div>
+  <div class="lang-row">
+    <ion-label>{{ 'account.language' | translate }}</ion-label>
+    <ion-select interface="popover" [value]="selectedLang" (ionChange)="changeLang($event)">
+      <ion-select-option value="tr">TR</ion-select-option>
+      <ion-select-option value="en">EN</ion-select-option>
+      <ion-select-option value="de">DE</ion-select-option>
+      <ion-select-option value="ru">RU</ion-select-option>
+    </ion-select>
+  </div>
+  <div class="section" *ngIf="!loading">
+    <div class="sec-title">{{ 'account.sections.corporate' | translate }}</div>
+    <div class="hint" *ngIf="corporateLoading">{{ 'common.loading' | translate }}</div>
+    <button class="row-btn" type="button" *ngFor="let item of corporateItems" (click)="openCorporate(item)">
+      <span>{{ corporateTitle(item) }}</span>
+      <span class="arrow">›</span>
+    </button>
+    <div class="hint" *ngIf="!corporateLoading && !corporateItems.length">{{ 'account.empty.corporate' | translate }}</div>
+  </div>
+
+  <div class="section" *ngIf="!loading">
+    <div class="sec-title">{{ 'account.sections.legal' | translate }}</div>
+    <div class="hint" *ngIf="contractLoading">{{ 'common.loading' | translate }}</div>
+    <button class="row-btn" type="button" *ngFor="let item of contractItems" (click)="openContract(item)">
+      <span>{{ contractTitle(item) }}</span>
+      <span class="arrow">›</span>
+    </button>
+    <div class="hint" *ngIf="!contractLoading && !contractItems.length">{{ 'account.empty.contracts' | translate }}</div>
+  </div>
+
+  <button class="logout" type="button" (click)="logout()">{{ 'account.actions.logout' | translate }}</button>
+</ion-content>
+

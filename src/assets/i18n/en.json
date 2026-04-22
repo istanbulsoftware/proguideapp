@@ -1,0 +1,383 @@
+﻿{
+    "common":  {
+                   "loading":  "Loading...",
+                   "refresh":  "Refresh",
+                   "seeAll":  "See all",
+                   "none":  "-",
+                   "code":  "Code",
+                   "status":  "Status",
+                   "date":  "Date",
+                   "time":  "Time",
+                   "person":  "Person",
+                   "createdAt":  "Created",
+                   "title":  "Title",
+                   "city":  "City",
+                   "slug":  "Slug",
+                   "from":  "From",
+                   "to":  "To",
+                   "ok":  "OK",
+                   "error":  "Error"
+               },
+    "tabs":  {
+                 "home":  "Home",
+                 "favorites":  "Favorites",
+                 "support":  "Support",
+                 "reservations":  "Reservations",
+                 "account":  "Account"
+             },
+    "auth":  {
+                 "login":  {
+                               "title":  "Login",
+                               "subtitle":  "Sign in to your account",
+                               "button":  "Login",
+                               "loading":  "Signing in...",
+                               "toRegister":  "Register",
+                               "failed":  "Login failed.",
+                               "heroTitle":  "Login Here",
+                               "heroSubtitle":  "Welcome back, we missed you!",
+                               "forgotPassword":  "Forgot your password?",
+                               "signIn":  "Sign in",
+                               "toRegisterLong":  "Create new account",
+                               "continueAsGuest":  "Continue as Guest"
+                           },
+                 "register":  {
+                                  "title":  "Register",
+                                  "subtitle":  "Create a new account",
+                                  "button":  "Register",
+                                  "loading":  "Saving...",
+                                  "toLogin":  "Login",
+                                  "passwordShort":  "Password must be at least 6 characters.",
+                                  "failed":  "Registration failed.",
+                                  "heroTitle":  "Create Account",
+                                  "heroSubtitle":  "Join us in a minute",
+                                  "signUp":  "Sign up",
+                                  "toLoginLong":  "Already have an account"
+                              },
+                 "email":  "E-mail",
+                 "password":  "Password",
+                 "emailPlaceholder":  "mail@example.com",
+                 "passwordPlaceholder":  "At least 6 characters",
+                 "missingInfoTitle":  "Missing information",
+                 "missingInfoText":  "Enter e-mail and password.",
+                 "errorTitle":  "Error",
+                 "firstName":  "First Name",
+                 "lastName":  "Last Name",
+                 "forgot":  {
+                                "failed":  "Password reset failed.",
+                                "sendCodeFailed":  "Could not send code.",
+                                "loading":  "Updating...",
+                                "codeSentTitle":  "Code Sent",
+                                "newPassword":  "New Password",
+                                "confirmPassword":  "Confirm New Password",
+                                "submit":  "Reset Password",
+                                "backToLogin":  "Back to login",
+                                "sendingCode":  "Sending Code...",
+                                "successText":  "You can sign in with your new password.",
+                                "fillAllFields":  "Please fill all fields.",
+                                "sendCode":  "Send Code",
+                                "codeSentText":  "A reset code has been sent to your e-mail.",
+                                "code":  "Verification Code",
+                                "heroTitle":  "Forgot Password",
+                                "heroSubtitle":  "Send a code to your e-mail and reset your password",
+                                "successTitle":  "Password Updated",
+                                "passwordMismatch":  "Passwords do not match.",
+                                "emailRequired":  "Please enter your e-mail."
+                            },
+                 "loginRequiredTitle":  "Login Required",
+                 "loginRequiredText":  "Please sign in to access this page."
+             },
+    "referral":  {
+                     "title":  "Referral",
+                     "myCode":  "Your referral code",
+                     "points":  "Points",
+                     "enterCodeTitle":  "Enter referral code",
+                     "enterCodeText":  "If you enter a code, code owner gets +10 points.",
+                     "code":  "Code",
+                     "codePlaceholder":  "Ex: PGABC123",
+                     "apply":  "Apply Code",
+                     "skip":  "Skip",
+                     "appliedTitle":  "Applied",
+                     "appliedText":  "Referral code saved.",
+                     "applyFail":  "Code could not be applied."
+                 },
+    "favorites":  {
+                      "title":  "My Favorites",
+                      "activities":  "Activities",
+                      "businesses":  "Businesses",
+                      "emptyActivities":  "No favorite activities.",
+                      "emptyBusinesses":  "No favorite businesses.",
+                      "loadFail":  "Favorites could not be loaded."
+                  },
+    "content":  {
+                    "defaultTitle":  "Content",
+                    "notFound":  "Content not found.",
+                    "loadFail":  "Content could not be loaded."
+                },
+    "reservations":  {
+                         "title":  "My Appointments",
+                         "upcoming":  "Upcoming",
+                         "past":  "Past",
+                         "emptyUpcoming":  "No upcoming appointment found.",
+                         "emptyPast":  "No past appointment found.",
+                         "loadFail":  "Appointments could not be loaded.",
+                         "detailTitle":  "Appointment Detail",
+                         "detailMissing":  "Missing appointment information.",
+                         "detailLoadFail":  "Appointment detail could not be loaded.",
+                         "type":  {
+                                      "activity":  "Activity",
+                                      "transfer":  "Transfer",
+                                      "business":  "Business",
+                                      "tour":  "Tour",
+                                      "car":  "Car Rental",
+                                      "default":  "Appointment"
+                                  },
+                         "status":  {
+                                        "approved":  "Approved",
+                                        "pending":  "Pending",
+                                        "canceled":  "Canceled",
+                                        "completed":  "Completed"
+                                    },
+                         "sections":  {
+                                          "activity":  "Activity",
+                                          "business":  "Business",
+                                          "transfer":  "Transfer",
+                                          "tour":  "Tour",
+                                          "car":  "Car Rental"
+                                      },
+                         "district":  "District",
+                         "endDate":  "End Date",
+                         "days":  "Days"
+                     },
+    "booking":  {
+                    "hotelAddress":  "Hotel Address",
+                    "hotelAddressPlaceholder":  "Hotel / address",
+                    "fullName":  "Full Name",
+                    "fullNamePlaceholder":  "Full name",
+                    "email":  "E-mail",
+                    "emailPlaceholder":  "example@mail.com",
+                    "phone":  "Phone",
+                    "phonePlaceholder":  "+90 5xx xxx xx xx",
+                    "guestCount":  "Guest Count",
+                    "moreInformation":  "More Information",
+                    "moreInformationPlaceholder":  "Additional information...",
+                    "total":  "Total",
+                    "sending":  "Sending...",
+                    "completeReservation":  "Complete Reservation",
+                    "optional":  "Optional"
+                },
+    "transferBooking":  {
+                            "brandSub":  "Your friend in town",
+                            "customerSatisfaction":  "Customer Satisfaction",
+                            "selectedDate":  "Selected Date",
+                            "arrivalTime":  "Arrival Time",
+                            "meetGreet":  "Meet & Greet",
+                            "pnr":  "PNR No"
+                        },
+    "carBooking":  {
+                       "title":  "Car Reservation",
+                       "carFallback":  "Car",
+                       "perDay":  "day",
+                       "startDate":  "Start Date",
+                       "endDate":  "End Date",
+                       "pickupTime":  "Pickup Time",
+                       "pickupDropoff":  "Pickup / Dropoff",
+                       "note":  "Note",
+                       "day":  "day",
+                       "pickup":  "Pickup",
+                       "dropoff":  "Dropoff"
+                     },
+    "folder":  {
+                   "changeLocation":  "Change location",
+                   "tabTransfer":  "Transfer",
+                   "tabCar":  "Car",
+                   "selectCityDistrict":  "Select City / District",
+                   "districtNotFound":  "District not found",
+                   "transferFrom":  "Departure Point",
+                   "transferTo":  "Arrival Point",
+                   "transferDate":  "Departure Date",
+                   "transferTime":  "Departure Time",
+                   "pax":  "Passenger Count",
+                   "fromPlaceholder":  "From",
+                   "toPlaceholder":  "To",
+                   "searching":  "Searching...",
+                   "searchTransfer":  "Find transfer ›",
+                   "carCity":  "City",
+                   "carSelectCity":  "Select city",
+                   "carDate":  "Pick-up Date",
+                   "carTime":  "Pick-up Time",
+                   "note":  "Note",
+                   "optional":  "Optional",
+                   "searchCar":  "Find car ›",
+                   "nearbyActivities":  "Nearby Activities",
+                   "nearbyBusinesses":  "Nearby Businesses",
+                   "discountSuffix":  "Off",
+                   "emptyResult":  "No result.",
+                   "cityTitle":  "City",
+                   "citiesLoadFail":  "Cities could not be loaded.",
+                   "modal":  {
+                                 "searchResults":  "Search Results",
+                                 "typeToSearch":  "Type to search.",
+                                 "location":  "Location",
+                                 "noResult":  "No result found.",
+                                 "districtCount":  "district",
+                                 "selectFromTitle":  "Select Departure Location",
+                                 "selectFromPlaceholder":  "From: type a location",
+                                 "selectToTitle":  "Select Arrival Location",
+                                 "selectToPlaceholder":  "To: type a location",
+                                 "selectCityTitle":  "Select City",
+                                 "selectCityPlaceholder":  "Type city or district"
+                             },
+                   "errors":  {
+                                  "selectPoints":  "Please select departure and arrival locations.",
+                                  "coordinatesMissing":  "Location coordinates could not be resolved. Please choose another location."
+                              },
+                   "fallback":  {
+                                    "dailyTours":  "Daily Tours",
+                                    "cityTour":  "City Tour",
+                                    "restaurant":  "Restaurant",
+                                    "shopping":  "Shopping",
+                                    "realEstate":  "Real Estate",
+                                    "healthServices":  "Health Services",
+                                    "personalCare":  "Personal Care"
+                                }
+               },
+    "carSearch":  {
+                      "title":  "Car Rental",
+                      "spec":  {
+                                   "fuel":  "Fuel",
+                                   "transmission":  "Transmission",
+                                   "age":  "Age",
+                                   "kmDay":  "Km/Day",
+                                   "deposit":  "Deposit"
+                               },
+                      "rented":  "times rented.",
+                      "freeCancel":  "Free cancellation",
+                      "dailyPrice":  "Daily price",
+                      "detail":  "Detail",
+                      "rentNow":  "Rent Now",
+                      "loadMore":  "Load more"
+                  },
+    "transferResults":  {
+                            "title":  "Transfer",
+                            "pax":  "person",
+                            "maxLuggage":  "Max",
+                            "luggage":  "Luggage",
+                            "maxPeople":  "Max",
+                            "person":  "Person",
+                            "privateDriver":  "Private Driver",
+                            "freeServices":  "Free Services",
+                            "services":  {
+                                             "privateVehicle":  "Private vehicle for you",
+                                             "support":  "24/7 expert support",
+                                             "freeCancel":  "Free cancellation and changes"
+                                         },
+                            "selectNow":  "Select Now",
+                            "policy":  {
+                                           "title":  "Flexible booking policy",
+                                           "text":  "Free cancellation up to 24 hours before pickup."
+                                       },
+                            "reliable":  {
+                                             "title":  "Proven and reliable",
+                                             "text":  "Professional drivers and 24/7 support."
+                                         },
+                            "priceInfo":  {
+                                              "title":  "Transparent pricing",
+                                              "text":  "Your price is confirmed in advance with no hidden costs."
+                                          },
+                            "errors":  {
+                                           "noPoints":  "Transfer point not selected.",
+                                           "loadFailed":  "Results could not be loaded."
+                                       }
+                        },
+    "support":  {
+                    "title":  "Support Center",
+                    "createTitle":  "Create New Ticket",
+                    "subject":  "Subject",
+                    "message":  "Message",
+                    "subjectPlaceholder":  "Ex: Reservation problem",
+                    "messagePlaceholder":  "Write details",
+                    "createButton":  "Create Support Ticket",
+                    "sending":  "Sending...",
+                    "myTickets":  "My Tickets",
+                    "filter":  {
+                                   "open":  "Unanswered",
+                                   "answered":  "Answered"
+                               },
+                    "status":  {
+                                   "answered":  "Answered",
+                                   "waiting":  "Waiting for Reply"
+                               },
+                    "newAnswer":  "New reply",
+                    "answeredAt":  "Answered at",
+                    "empty":  "No support tickets in this state.",
+                    "validation":  {
+                                       "subjectMin":  "Subject must be at least 3 characters.",
+                                       "messageMin":  "Message must be at least 5 characters.",
+                                       "createFail":  "Support ticket could not be created.",
+                                       "emptyMessage":  "Please write a message.",
+                                       "sendFail":  "Message could not be sent."
+                                   },
+                    "detail":  {
+                                   "title":  "Support Detail",
+                                   "requestDate":  "Request Date",
+                                   "answerDate":  "Answer Date",
+                                   "replyPlaceholder":  "Write a new message for this ticket",
+                                   "send":  "Send Message",
+                                   "notFound":  "Support ticket not found.",
+                                   "team":  "Support Team",
+                                   "you":  "You"
+                               }
+                },
+    "account":  {
+                    "title":  "Profile",
+                    "language":  "Language",
+                    "defaultUser":  "User",
+                    "edit":  {
+                                 "title":  "Edit Personal Information",
+                                 "email":  "E-mail",
+                                 "fullName":  "Full Name",
+                                 "phone":  "Phone",
+                                 "save":  "Save",
+                                 "saving":  "Saving...",
+                                 "saved":  "Your information has been updated.",
+                                 "saveFail":  "Information could not be updated."
+                             },
+                    "password":  {
+                                     "title":  "Change Password",
+                                     "current":  "Current Password",
+                                     "new":  "New Password",
+                                     "confirm":  "New Password (Again)",
+                                     "update":  "Update Password",
+                                     "updating":  "Updating...",
+                                     "required":  "Please fill all fields.",
+                                     "mismatch":  "New password fields do not match.",
+                                     "tooShort":  "New password must be at least 6 characters.",
+                                     "updated":  "Your password has been updated.",
+                                     "updateFail":  "Password could not be updated."
+                                 },
+                    "pointsPage":  {
+                                       "title":  "Point Operations",
+                                       "myPoints":  "My Current Points",
+                                       "myCode":  "My Referral Code",
+                                       "openReferral":  "View My Referral Code"
+                                   },
+                    "sections":  {
+                                     "info":  "Account Information",
+                                     "app":  "Application",
+                                     "corporate":  "Corporate",
+                                     "legal":  "Legal"
+                                 },
+                    "actions":  {
+                                    "editProfile":  "Edit Personal Information",
+                                    "changePassword":  "Change Password",
+                                    "favorites":  "My Favorites",
+                                    "points":  "View My Earnings",
+                                    "support":  "Support",
+                                    "logout":  "Log Out"
+                                },
+                    "empty":  {
+                                  "corporate":  "No corporate content found.",
+                                  "contracts":  "No contract text found."
+                              }
+                }
+}

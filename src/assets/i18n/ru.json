@@ -1,0 +1,351 @@
+﻿{
+    "common":  {
+                   "loading":  "Загрузка...",
+                   "refresh":  "Обновить",
+                   "seeAll":  "Смотреть все",
+                   "none":  "-",
+                   "code":  "Код",
+                   "status":  "Статус",
+                   "date":  "Дата",
+                   "time":  "Время",
+                   "person":  "Человек",
+                   "createdAt":  "Создано",
+                   "title":  "Название",
+                   "city":  "Город",
+                   "slug":  "Slug",
+                   "from":  "Откуда",
+                   "to":  "Куда",
+                   "ok":  "ОК",
+                   "error":  "Ошибка"
+               },
+    "tabs":  {
+                 "home":  "Главная",
+                 "favorites":  "Избранное",
+                 "support":  "Поддержка",
+                 "reservations":  "Записи",
+                 "account":  "Профиль"
+             },
+    "auth":  {
+                 "login":  {
+                               "title":  "Вход",
+                               "subtitle":  "Войдите в свой аккаунт",
+                               "button":  "Войти",
+                               "loading":  "Выполняется вход...",
+                               "toRegister":  "Регистрация",
+                               "failed":  "Не удалось войти.",
+                               "continueAsGuest":  "Продолжить как гость"
+                           },
+                 "register":  {
+                                  "title":  "Регистрация",
+                                  "subtitle":  "Создайте новый аккаунт",
+                                  "button":  "Зарегистрироваться",
+                                  "loading":  "Сохранение...",
+                                  "toLogin":  "Вход",
+                                  "passwordShort":  "Пароль должен быть не менее 6 символов.",
+                                  "failed":  "Не удалось зарегистрироваться."
+                              },
+                 "email":  "E-mail",
+                 "password":  "Пароль",
+                 "emailPlaceholder":  "mail@example.com",
+                 "passwordPlaceholder":  "Не менее 6 символов",
+                 "missingInfoTitle":  "Недостаточно данных",
+                 "missingInfoText":  "Введите e-mail и пароль.",
+                 "errorTitle":  "Ошибка",
+                 "loginRequiredTitle":  "Требуется вход",
+                 "loginRequiredText":  "Войдите, чтобы открыть эту страницу."
+             },
+    "referral":  {
+                     "title":  "Рефералы",
+                     "myCode":  "Ваш реферальный код",
+                     "points":  "Баллы",
+                     "enterCodeTitle":  "Введите реферальный код",
+                     "enterCodeText":  "Если вы введёте код, владелец кода получит +10 баллов.",
+                     "code":  "Код",
+                     "codePlaceholder":  "Напр: PGABC123",
+                     "apply":  "Применить код",
+                     "skip":  "Пропустить",
+                     "appliedTitle":  "Применено",
+                     "appliedText":  "Реферальный код сохранён.",
+                     "applyFail":  "Не удалось применить код."
+                 },
+    "favorites":  {
+                      "title":  "Моё избранное",
+                      "activities":  "Активности",
+                      "businesses":  "Заведения",
+                      "emptyActivities":  "Нет избранных активностей.",
+                      "emptyBusinesses":  "Нет избранных заведений.",
+                      "loadFail":  "Не удалось загрузить избранное."
+                  },
+    "content":  {
+                    "defaultTitle":  "Контент",
+                    "notFound":  "Контент не найден.",
+                    "loadFail":  "Не удалось загрузить контент."
+                },
+    "reservations":  {
+                         "title":  "Мои записи",
+                         "upcoming":  "Предстоящие",
+                         "past":  "Прошедшие",
+                         "emptyUpcoming":  "Предстоящих записей нет.",
+                         "emptyPast":  "Прошедших записей нет.",
+                         "loadFail":  "Не удалось загрузить записи.",
+                         "detailTitle":  "Детали записи",
+                         "detailMissing":  "Недостаточно информации о записи.",
+                         "detailLoadFail":  "Не удалось загрузить детали записи.",
+                         "type":  {
+                                      "activity":  "Активность",
+                                      "transfer":  "Трансфер",
+                                      "business":  "Заведение",
+                                      "tour":  "Тур",
+                                      "car":  "Аренда авто",
+                                      "default":  "Запись"
+                                  },
+                         "status":  {
+                                        "approved":  "Подтверждено",
+                                        "pending":  "Ожидает",
+                                        "canceled":  "Отменено",
+                                        "completed":  "Завершено"
+                                    },
+                         "sections":  {
+                                          "activity":  "Активность",
+                                          "business":  "Заведение",
+                                          "transfer":  "Трансфер",
+                                          "tour":  "Тур",
+                                          "car":  "Аренда авто"
+                                      },
+                         "district":  "Район",
+                         "endDate":  "Дата окончания",
+                         "days":  "Дни"
+                     },
+    "booking":  {
+                    "hotelAddress":  "Адрес отеля",
+                    "hotelAddressPlaceholder":  "Отель / адрес",
+                    "fullName":  "Имя и фамилия",
+                    "fullNamePlaceholder":  "Имя и фамилия",
+                    "email":  "Эл. почта",
+                    "emailPlaceholder":  "example@mail.com",
+                    "phone":  "Телефон",
+                    "phonePlaceholder":  "+90 5xx xxx xx xx",
+                    "guestCount":  "Количество гостей",
+                    "moreInformation":  "Дополнительная информация",
+                    "moreInformationPlaceholder":  "Дополнительная информация...",
+                    "total":  "Итого",
+                    "sending":  "Отправка...",
+                    "completeReservation":  "Завершить бронирование",
+                    "optional":  "Необязательно"
+                },
+    "transferBooking":  {
+                            "brandSub":  "Your friend in town",
+                            "customerSatisfaction":  "Удовлетворенность клиентов",
+                            "selectedDate":  "Выбранная дата",
+                            "arrivalTime":  "Время прибытия",
+                            "meetGreet":  "Meet & Greet",
+                            "pnr":  "PNR №"
+                        },
+    "carBooking":  {
+                       "title":  "Бронирование авто",
+                       "carFallback":  "Авто",
+                       "perDay":  "день",
+                       "startDate":  "Дата начала",
+                       "endDate":  "Дата окончания",
+                       "pickupTime":  "Время получения",
+                       "pickupDropoff":  "Получение / возврат",
+                       "note":  "Заметка",
+                       "day":  "день",
+                       "pickup":  "Получение",
+                       "dropoff":  "Возврат"
+                     },
+    "folder":  {
+                   "changeLocation":  "Изменить локацию",
+                   "tabTransfer":  "Трансфер",
+                   "tabCar":  "Авто",
+                   "selectCityDistrict":  "Выберите город / район",
+                   "districtNotFound":  "Район не найден",
+                   "transferFrom":  "Точка отправления",
+                   "transferTo":  "Точка прибытия",
+                   "transferDate":  "Дата выезда",
+                   "transferTime":  "Время выезда",
+                   "pax":  "Количество пассажиров",
+                   "fromPlaceholder":  "Откуда",
+                   "toPlaceholder":  "Куда",
+                   "searching":  "Поиск...",
+                   "searchTransfer":  "Найти трансфер →",
+                   "carCity":  "Город",
+                   "carSelectCity":  "Выберите город",
+                   "carDate":  "Дата получения",
+                   "carTime":  "Время получения",
+                   "note":  "Примечание",
+                   "optional":  "Необязательно",
+                   "searchCar":  "Найти авто →",
+                   "nearbyActivities":  "Активности рядом",
+                   "nearbyBusinesses":  "Заведения рядом",
+                   "discountSuffix":  "Скидка",
+                   "emptyResult":  "Нет результатов.",
+                   "cityTitle":  "Город",
+                   "citiesLoadFail":  "Не удалось загрузить города.",
+                   "modal":  {
+                                 "searchResults":  "Результаты поиска",
+                                 "typeToSearch":  "Введите запрос для поиска.",
+                                 "location":  "Локация",
+                                 "noResult":  "Ничего не найдено.",
+                                 "districtCount":  "район",
+                                 "selectFromTitle":  "Выберите место отправления",
+                                 "selectFromPlaceholder":  "Откуда: введите локацию",
+                                 "selectToTitle":  "Выберите место прибытия",
+                                 "selectToPlaceholder":  "Куда: введите локацию",
+                                 "selectCityTitle":  "Выберите город",
+                                 "selectCityPlaceholder":  "Введите город или район"
+                             },
+                   "errors":  {
+                                  "selectPoints":  "Пожалуйста, выберите места отправления и прибытия.",
+                                  "coordinatesMissing":  "Не удалось определить координаты локации. Пожалуйста, выберите другую локацию."
+                              },
+                   "fallback":  {
+                                    "dailyTours":  "Ежедневные туры",
+                                    "cityTour":  "Городской тур",
+                                    "restaurant":  "Ресторан",
+                                    "shopping":  "Шопинг",
+                                    "realEstate":  "Недвижимость",
+                                    "healthServices":  "Медицинские услуги",
+                                    "personalCare":  "Уход за собой"
+                                }
+               },
+    "carSearch":  {
+                      "title":  "Аренда авто",
+                      "spec":  {
+                                   "fuel":  "Топливо",
+                                   "transmission":  "Коробка передач",
+                                   "age":  "Возраст",
+                                   "kmDay":  "Км/день",
+                                   "deposit":  "Депозит"
+                               },
+                      "rented":  "раз арендовано.",
+                      "freeCancel":  "Бесплатная отмена",
+                      "dailyPrice":  "Цена за день",
+                      "detail":  "Подробнее",
+                      "rentNow":  "Арендовать сейчас",
+                      "loadMore":  "Загрузить ещё"
+                  },
+    "transferResults":  {
+                            "title":  "Трансфер",
+                            "pax":  "чел.",
+                            "maxLuggage":  "Макс.",
+                            "luggage":  "Багаж",
+                            "maxPeople":  "Макс.",
+                            "person":  "Человек",
+                            "privateDriver":  "Личный водитель",
+                            "freeServices":  "Бесплатные услуги",
+                            "services":  {
+                                             "privateVehicle":  "Личный автомобиль для вас",
+                                             "support":  "Круглосуточная поддержка 24/7",
+                                             "freeCancel":  "Бесплатная отмена и изменения"
+                                         },
+                            "selectNow":  "Выбрать сейчас",
+                            "policy":  {
+                                           "title":  "Гибкая политика бронирования",
+                                           "text":  "Бесплатная отмена до 24 часов до подачи."
+                                       },
+                            "reliable":  {
+                                             "title":  "Проверено и надёжно",
+                                             "text":  "Профессиональные водители и поддержка 24/7."
+                                         },
+                            "priceInfo":  {
+                                              "title":  "Прозрачные цены",
+                                              "text":  "Цена подтверждается заранее — без скрытых платежей."
+                                          },
+                            "errors":  {
+                                           "noPoints":  "Точка трансфера не выбрана.",
+                                           "loadFailed":  "Не удалось загрузить результаты."
+                                       }
+                        },
+    "support":  {
+                    "title":  "Центр поддержки",
+                    "createTitle":  "Создать новый тикет",
+                    "subject":  "Тема",
+                    "message":  "Сообщение",
+                    "subjectPlaceholder":  "Напр: Проблема с бронированием",
+                    "messagePlaceholder":  "Опишите детали",
+                    "createButton":  "Создать тикет",
+                    "sending":  "Отправка...",
+                    "myTickets":  "Мои тикеты",
+                    "filter":  {
+                                   "open":  "Без ответа",
+                                   "answered":  "С ответом"
+                               },
+                    "status":  {
+                                   "answered":  "Отвечено",
+                                   "waiting":  "Ожидание ответа"
+                               },
+                    "newAnswer":  "Новый ответ",
+                    "answeredAt":  "Ответ дан",
+                    "empty":  "В этом состоянии нет тикетов.",
+                    "validation":  {
+                                       "subjectMin":  "Тема должна быть не менее 3 символов.",
+                                       "messageMin":  "Сообщение должно быть не менее 5 символов.",
+                                       "createFail":  "Не удалось создать тикет.",
+                                       "emptyMessage":  "Пожалуйста, напишите сообщение.",
+                                       "sendFail":  "Не удалось отправить сообщение."
+                                   },
+                    "detail":  {
+                                   "title":  "Детали обращения",
+                                   "requestDate":  "Дата обращения",
+                                   "answerDate":  "Дата ответа",
+                                   "replyPlaceholder":  "Напишите новое сообщение по этому тикету",
+                                   "send":  "Отправить",
+                                   "notFound":  "Тикет не найден.",
+                                   "team":  "Команда поддержки",
+                                   "you":  "Вы"
+                               }
+                },
+    "account":  {
+                    "title":  "Профиль",
+                    "language":  "Язык",
+                    "defaultUser":  "Пользователь",
+                    "edit":  {
+                                 "title":  "Редактировать личные данные",
+                                 "email":  "E-mail",
+                                 "fullName":  "Полное имя",
+                                 "phone":  "Телефон",
+                                 "save":  "Сохранить",
+                                 "saving":  "Сохранение...",
+                                 "saved":  "Ваши данные обновлены.",
+                                 "saveFail":  "Не удалось обновить данные."
+                             },
+                    "password":  {
+                                     "title":  "Сменить пароль",
+                                     "current":  "Текущий пароль",
+                                     "new":  "Новый пароль",
+                                     "confirm":  "Новый пароль (ещё раз)",
+                                     "update":  "Обновить пароль",
+                                     "updating":  "Обновление...",
+                                     "required":  "Пожалуйста, заполните все поля.",
+                                     "mismatch":  "Поля нового пароля не совпадают.",
+                                     "tooShort":  "Новый пароль должен быть не менее 6 символов.",
+                                     "updated":  "Ваш пароль обновлён.",
+                                     "updateFail":  "Не удалось обновить пароль."
+                                 },
+                    "pointsPage":  {
+                                       "title":  "Операции с баллами",
+                                       "myPoints":  "Мои текущие баллы",
+                                       "myCode":  "Мой реферальный код",
+                                       "openReferral":  "Посмотреть мой реферальный код"
+                                   },
+                    "sections":  {
+                                     "info":  "Информация об аккаунте",
+                                     "app":  "Приложение",
+                                     "corporate":  "Корпоративное",
+                                     "legal":  "Юридическое"
+                                 },
+                    "actions":  {
+                                    "editProfile":  "Редактировать личные данные",
+                                    "changePassword":  "Сменить пароль",
+                                    "favorites":  "Моё избранное",
+                                    "points":  "Посмотреть мои начисления",
+                                    "support":  "Поддержка",
+                                    "logout":  "Выйти"
+                                },
+                    "empty":  {
+                                  "corporate":  "Корпоративный контент не найден.",
+                                  "contracts":  "Текст договора не найден."
+                              }
+                }
+}

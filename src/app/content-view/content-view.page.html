@@ -1,0 +1,14 @@
+﻿<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" mode="md"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ title || ('content.defaultTitle' | translate) }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="cv">
+  <div class="loading" *ngIf="loading">{{ 'common.loading' | translate }}</div>
+  <div class="error" *ngIf="!loading && error">{{ error }}</div>
+  <div class="body" *ngIf="!loading && !error" [innerHTML]="html"></div>
+</ion-content>

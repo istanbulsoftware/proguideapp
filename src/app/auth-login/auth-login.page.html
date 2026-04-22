@@ -1,0 +1,33 @@
+<ion-content class="au-page" [fullscreen]="true">
+  <div class="auth-shell">
+    <div class="logo-wrap">
+      <img class="logo" src="assets/logo.png" alt="Logo" />
+    </div>
+
+    <div class="hero">
+      <div class="hero-title">{{ 'auth.login.heroTitle' | translate }}</div>
+      <div class="hero-subtitle">{{ 'auth.login.heroSubtitle' | translate }}</div>
+    </div>
+
+    <div class="form">
+      <input class="input input-mail" type="email" [(ngModel)]="email" [placeholder]="'auth.email' | translate" />
+      <input class="input" type="password" [(ngModel)]="password" [placeholder]="'auth.password' | translate" />
+
+      <button class="forgot-link" type="button" (click)="goForgotPassword()">
+        {{ 'auth.login.forgotPassword' | translate }}
+      </button>
+
+      <button class="btn" type="button" (click)="submit()" [disabled]="loading">
+        {{ loading ? ('auth.login.loading' | translate) : ('auth.login.signIn' | translate) }}
+      </button>
+
+      <button class="bottom-link" type="button" (click)="goRegister()">
+        {{ 'auth.login.toRegisterLong' | translate }}
+      </button>
+
+      <button class="bottom-link guest-link" type="button" (click)="continueAsGuest()">
+        {{ 'auth.login.continueAsGuest' | translate }}
+      </button>
+    </div>
+  </div>
+</ion-content>

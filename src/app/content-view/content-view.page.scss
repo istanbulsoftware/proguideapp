@@ -1,0 +1,23 @@
+.cv {
+  --background: #ffffff;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+}
+
+.error {
+  color: #c62828;
+  font-weight: 700;
+}
+
+.body {
+  padding: 14px;
+  color: #1a1a1a;
+  line-height: 1.6;
+  font-size: 14px;
+}
+

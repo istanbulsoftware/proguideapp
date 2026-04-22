@@ -1,0 +1,119 @@
+:host {
+  --ref-bg: #f6f7fb;
+  --ref-card-bg: #ffffff;
+  --ref-text: #141414;
+  --ref-muted: #61646b;
+  --ref-border: #e7e9ef;
+}
+
+ion-toolbar {
+  --background: #fff;
+}
+
+ion-title {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.au-page {
+  --background: var(--ref-bg);
+}
+
+.referral-wrap {
+  padding: 14px 16px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.referral-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--ref-card-bg);
+  border: 1px solid var(--ref-border);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 12px 30px rgba(18, 28, 45, 0.06);
+}
+
+.ref-title {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--ref-text);
+}
+
+.ref-title.secondary {
+  margin-top: 18px;
+}
+
+.ref-code-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed #ff7e57;
+  background: #fff7f3;
+  color: #ff5a1f;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.ref-sub {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ref-muted);
+}
+
+.ref-field {
+  display: block;
+  margin-top: 16px;
+}
+
+.ref-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ref-text);
+}
+
+.ref-input {
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--ref-border);
+  background: #fff;
+  padding: 0 14px;
+  font-size: 14px;
+  color: var(--ref-text);
+  outline: none;
+}
+
+.ref-input:focus {
+  border-color: rgba(255, 90, 31, 0.65);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.12);
+}
+
+.ref-btn {
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--app-brand-gradient, linear-gradient(90deg, #ff2d86, #ff6a1a));
+  box-shadow: 0 10px 22px rgba(255, 90, 31, 0.2);
+}
+
+.ref-btn.ghost {
+  background: #fff;
+  color: #475467;
+  border: 1px solid var(--ref-border);
+  box-shadow: none;
+}
+
+.ref-btn:disabled {
+  opacity: 0.65;
+}

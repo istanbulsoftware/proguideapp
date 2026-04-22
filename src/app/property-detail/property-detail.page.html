@@ -1,0 +1,125 @@
+<ion-header class="ion-no-border" *ngIf="!loading && item">
+  <ion-toolbar class="pd-toolbar pd-toolbar--overlay">
+    <ion-buttons slot="start">
+      <ion-back-button text="" mode="md" color="dark" [defaultHref]="backUrl"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="pd-page" [fullscreen]="true">
+  <div class="pad" *ngIf="loading">Yukleniyor...</div>
+  <div class="pad" *ngIf="!loading && error">{{ error }}</div>
+
+  <ng-container *ngIf="!loading && item">
+    <div class="hero">
+      <img
+        class="hero-img"
+        [src]="mainImage()"
+        [alt]="titleText() || 'Emlak'"
+        (click)="openGallery(0)"
+      />
+      <div class="hero-count" *ngIf="gallery.length">
+        {{ gallery.length }} fotograf
+      </div>
+      <button class="tour" type="button" disabled>
+        <ion-icon name="navigate-outline"></ion-icon>
+        <span>3D TOUR</span>
+      </button>
+    </div>
+
+    <div class="sheet">
+      <div class="loc">{{ locationText(item) }}</div>
+      <div class="title">{{ titleText() }}</div>
+      <div class="summary" *ngIf="shortDescText()">{{ shortDescText() }}</div>
+
+      <div class="facts">
+        <div class="fact">
+          <ion-icon name="bed-outline"></ion-icon>
+          <span>{{ beds() ?? '-' }}</span>
+        </div>
+        <div class="fact">
+          <ion-icon name="water-outline"></ion-icon>
+          <span>{{ baths() ?? '-' }}</span>
+        </div>
+        <div class="fact">
+          <ion-icon name="crop-outline"></ion-icon>
+          <span>{{ area() ?? '-' }}<span class="u" *ngIf="area()"> m2</span></span>
+        </div>
+      </div>
+
+      <div class="owner">
+        <div class="avatar"></div>
+        <div class="o-body">
+          <div class="o-name">ProGuide</div>
+          <div class="o-tag">OWNER</div>
+        </div>
+        <button class="call" type="button" (click)="callOwner()">
+          <ion-icon name="call-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="detail-card" *ngIf="addressText()">
+        <div class="detail-card-title">Adres</div>
+        <div class="detail-card-text">{{ addressText() }}</div>
+      </div>
+
+      <div class="detail-card" *ngIf="visibleOptions().length">
+        <div class="detail-card-title">Ozellikler</div>
+        <div class="option-list">
+          <div class="option-row" *ngFor="let opt of visibleOptions()">
+            <span>{{ opt.label }}</span>
+            <strong>{{ optionText(opt.value) }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-card" *ngIf="priceLines().length > 1">
+        <div class="detail-card-title">Fiyatlar</div>
+        <div class="option-list">
+          <div class="option-row" *ngFor="let line of priceLines()">
+            <span>{{ line.label }}</span>
+            <strong>{{ line.value }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="desc" [innerHTML]="descriptionHtml()"></div>
+
+      <div class="bottom">
+        <div class="price">
+          <div class="p">{{ bestPrice(item) ? (bestPrice(item) + ' ' + currencySymbol(item.currency)) : '-' }}</div>
+          <div class="s">{{ item?.status === 'rent' ? 'Kiralik' : 'Satilik' }}</div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</ion-content>
+
+<div class="lightbox" *ngIf="lightboxOpen" (click)="closeGallery()">
+  <div class="lightbox-top" (click)="$event.stopPropagation()">
+    <div class="lightbox-count">{{ lightboxIndex + 1 }} / {{ gallery.length }}</div>
+    <div class="lightbox-actions">
+      <button class="lightbox-btn" type="button" (click)="resetLightboxZoom($event)">1x</button>
+      <button class="lightbox-btn" type="button" (click)="closeGallery()">Kapat</button>
+    </div>
+  </div>
+
+  <button class="lightbox-nav prev" type="button" (click)="prevGalleryImage($event)" *ngIf="gallery.length > 1"><</button>
+  <button class="lightbox-nav next" type="button" (click)="nextGalleryImage($event)" *ngIf="gallery.length > 1">></button>
+
+  <div
+    class="lightbox-stage"
+    (click)="$event.stopPropagation()"
+    (wheel)="onLightboxWheel($event)"
+    (touchstart)="onLightboxTouchStart($event)"
+    (touchmove)="onLightboxTouchMove($event)"
+    (touchend)="onLightboxTouchEnd($event)"
+    (touchcancel)="onLightboxTouchEnd($event)">
+    <img
+      class="lightbox-img"
+      [src]="gallery[lightboxIndex]"
+      alt=""
+      [style.transform]="'scale(' + lightboxScale + ')'"
+    />
+  </div>
+</div>

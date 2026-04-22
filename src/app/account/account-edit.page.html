@@ -1,0 +1,33 @@
+﻿<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" mode="md"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'account.edit.title' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="acc-form">
+  <div class="card">
+    <div class="hint" *ngIf="loading">{{ 'common.loading' | translate }}</div>
+
+    <label class="field" *ngIf="!loading">
+      <div class="label">{{ 'account.edit.email' | translate }}</div>
+      <input class="input" [(ngModel)]="form.email" />
+    </label>
+
+    <label class="field" *ngIf="!loading">
+      <div class="label">{{ 'account.edit.fullName' | translate }}</div>
+      <input class="input" [(ngModel)]="form.fullName" />
+    </label>
+
+    <label class="field" *ngIf="!loading">
+      <div class="label">{{ 'account.edit.phone' | translate }}</div>
+      <input class="input" [(ngModel)]="form.phone" />
+    </label>
+
+    <button class="btn" type="button" (click)="save()" [disabled]="saving || loading">
+      {{ saving ? ('account.edit.saving' | translate) : ('account.edit.save' | translate) }}
+    </button>
+  </div>
+</ion-content>

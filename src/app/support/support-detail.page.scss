@@ -1,0 +1,133 @@
+.support-detail {
+  --background: #f6f8fb;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --padding-top: 12px;
+  --padding-bottom: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.subject {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.status {
+  font-size: 11px;
+  font-weight: 700;
+  color: #854d0e;
+  background: #fef3c7;
+  border-radius: 999px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+.status.answered {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.chat-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bubble-row.admin {
+  align-items: flex-end;
+}
+
+.bubble-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.bubble {
+  max-width: 84%;
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.user-bubble {
+  background: #eef2ff;
+  color: #1e293b;
+  border-top-left-radius: 6px;
+}
+
+.admin-bubble {
+  background: #dcfce7;
+  color: #14532d;
+  border-top-right-radius: 6px;
+}
+
+.bubble-text {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.bubble-time {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.reply-box {
+  margin-top: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed #dbe2ea;
+  padding-bottom: 10px;
+}
+
+.reply-input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  resize: vertical;
+  min-height: 90px;
+  color: #1f2937;
+  background: #fff;
+}
+
+.reply-btn {
+  margin-top: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: var(--app-brand-gradient);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 11px 12px;
+  box-shadow: 0 12px 24px var(--app-brand-shadow);
+}

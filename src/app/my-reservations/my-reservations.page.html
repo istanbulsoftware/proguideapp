@@ -1,0 +1,56 @@
+﻿<ion-content [fullscreen]="true">
+  <div class="resv">
+    <div class="header">
+      <div class="title">{{ 'reservations.title' | translate }}</div>
+      <button class="refresh" (click)="load()">{{ 'common.refresh' | translate }}</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab" [class.active]="tab === 'upcoming'" (click)="setTab('upcoming')">{{ 'reservations.upcoming' | translate }}</button>
+      <button class="tab" [class.active]="tab === 'past'" (click)="setTab('past')">{{ 'reservations.past' | translate }}</button>
+    </div>
+
+    <div class="hint" *ngIf="loading">{{ 'common.loading' | translate }}</div>
+    <div class="error" *ngIf="!loading && error">{{ error }}</div>
+
+    <div class="list" *ngIf="!loading && !error && tab === 'upcoming'">
+      <button class="card" *ngFor="let it of upcoming" (click)="openDetail(it)">
+        <div class="row-top">
+          <div class="kind">{{ typeLabel(it.type) }}</div>
+          <div class="status">{{ statusLabel(it.status) }}</div>
+        </div>
+        <div class="name">{{ it.title || ('common.none' | translate) }}</div>
+        <div class="meta">
+          <span>{{ whenText(it) }}</span>
+          <span *ngIf="it.city">• {{ it.city }}</span>
+        </div>
+        <div class="meta">
+          <span *ngIf="it.pax">{{ 'common.person' | translate }}: {{ it.pax }}</span>
+          <span *ngIf="it.total">• {{ it.total }} {{ it.currency || '' }}</span>
+          <span class="code">{{ 'common.code' | translate }}: {{ it.code }}</span>
+        </div>
+      </button>
+      <div class="empty" *ngIf="!upcoming.length">{{ 'reservations.emptyUpcoming' | translate }}</div>
+    </div>
+
+    <div class="list" *ngIf="!loading && !error && tab === 'past'">
+      <button class="card" *ngFor="let it of past" (click)="openDetail(it)">
+        <div class="row-top">
+          <div class="kind">{{ typeLabel(it.type) }}</div>
+          <div class="status">{{ statusLabel(it.status) }}</div>
+        </div>
+        <div class="name">{{ it.title || ('common.none' | translate) }}</div>
+        <div class="meta">
+          <span>{{ whenText(it) }}</span>
+          <span *ngIf="it.city">• {{ it.city }}</span>
+        </div>
+        <div class="meta">
+          <span *ngIf="it.pax">{{ 'common.person' | translate }}: {{ it.pax }}</span>
+          <span *ngIf="it.total">• {{ it.total }} {{ it.currency || '' }}</span>
+          <span class="code">{{ 'common.code' | translate }}: {{ it.code }}</span>
+        </div>
+      </button>
+      <div class="empty" *ngIf="!past.length">{{ 'reservations.emptyPast' | translate }}</div>
+    </div>
+  </div>
+</ion-content>

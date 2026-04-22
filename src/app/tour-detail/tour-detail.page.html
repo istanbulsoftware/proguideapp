@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" mode="md"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ ui('title') }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="tdt-page" [fullscreen]="true">
+  <div class="pad" *ngIf="loading">{{ ui('loading') }}</div>
+  <div class="pad" *ngIf="!loading && error">{{ error }}</div>
+
+  <ng-container *ngIf="!loading && item">
+    <div class="head">
+      <div class="code">{{ ui('code') }}: {{ item.code }}</div>
+      <div class="loc">{{ t(item.city) }} <span *ngIf="t(item.town)">/ {{ t(item.town) }}</span></div>
+      <div class="total">{{ ui('totalDuration') }}: {{ formatDuration(item.totalDurationMinutes) }}</div>
+    </div>
+
+    <div class="list">
+      <div class="place" *ngFor="let it of (item.items || [])">
+        <div class="thumb" [style.backgroundImage]="it.snapshot?.imageUrl ? 'url(' + resolveUrl(it.snapshot.imageUrl) + ')' : ''"></div>
+        <div class="body">
+          <div class="title">{{ t(it.snapshot?.title) }}</div>
+          <div class="desc">{{ t(it.snapshot?.description) }}</div>
+          <div class="dur">{{ formatDuration(it.snapshot?.visitDurationMinutes) }}</div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</ion-content>
+
+<ion-footer class="sticky-cta" *ngIf="!loading && item">
+  <button class="cta" type="button" (click)="openReservation()">{{ ui('reserve') }}</button>
+</ion-footer>

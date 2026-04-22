@@ -1,0 +1,45 @@
+<ion-content [fullscreen]="true">
+  <div class="prop">
+    <div class="header">
+      <button class="back-btn" (click)="goBack()">&larr;</button>
+      <div class="title">Emlak</div>
+    </div>
+
+    <div class="hint" *ngIf="city || town">
+      {{ city }}<span *ngIf="town"> / {{ town }}</span>
+    </div>
+
+    <div class="badges">
+      <button
+        class="badge"
+        *ngFor="let s of statuses"
+        [class.active]="status === s.key"
+        (click)="setStatus(s.key)">
+        {{ s.label }}
+      </button>
+    </div>
+
+    <div class="list">
+      <button class="card" *ngFor="let it of items" (click)="openDetail(it)">
+        <div
+          class="img"
+          [style.backgroundImage]="it?.coverImage?.url ? 'url(' + resolveUrl(it.coverImage.url) + ')' : ''"
+          [class.has]="!!it?.coverImage?.url">
+        </div>
+        <div class="body">
+          <div class="name">{{ it?.title || 'Emlak' }}</div>
+          <div class="sub">{{ it?.city }}<span *ngIf="it?.town"> / {{ it.town }}</span></div>
+          <div class="meta">
+            <span class="pill" *ngIf="it?.status">{{ it.status === 'rent' ? 'Kiralık' : 'Satılık' }}</span>
+            <span class="price" *ngIf="bestPrice(it)">{{ bestPrice(it) }} {{ currencySymbol(it.currency) }}</span>
+          </div>
+        </div>
+        <div class="chev">›</div>
+      </button>
+    </div>
+
+    <div class="empty" *ngIf="!loading && !(items || []).length">Sonuç yok.</div>
+    <button class="load-more" *ngIf="items.length < total" (click)="loadMore()">Daha fazla</button>
+  </div>
+</ion-content>
+

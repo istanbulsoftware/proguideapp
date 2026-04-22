@@ -1,0 +1,132 @@
+<ion-content [fullscreen]="true">
+  <div class="booking">
+    <div class="top">
+      <button class="back" (click)="goBack()">x</button>
+      <div class="hero">
+        <div class="brand"></div>
+        <div class="sub">{{ t('transferBooking.brandSub') }}</div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="strip-title">{{ t('transferBooking.customerSatisfaction') }}</div>
+      <div class="strip-row">
+        <div class="shot shot--image" *ngFor="let shot of satisfactionShots">
+          <img [src]="shotImageUrl(shot)" [alt]="shotAltText(shot)" loading="lazy" />
+        </div>
+        <ng-container *ngIf="!satisfactionShots.length">
+          <div class="shot" *ngFor="let _ of [1,2,3,4,5]"></div>
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="icons">
+      <div class="icon-item">
+        <div class="i">...</div>
+        <div class="t">{{ t('transferBooking.selectedDate') }}</div>
+      </div>
+      <div class="icon-item">
+        <div class="i">...</div>
+        <div class="t">{{ t('transferBooking.arrivalTime') }}</div>
+      </div>
+      <div class="icon-item">
+        <div class="i">...</div>
+        <div class="t">{{ t('transferBooking.meetGreet') }}</div>
+      </div>
+    </div>
+
+    <div class="form">
+      <div class="field">
+        <div class="label">{{ t('booking.hotelAddress') }}</div>
+        <input
+          [ngModel]="hotelAddress"
+          (ngModelChange)="onHotelAddressInput($event)"
+          (focus)="onHotelAddressFocus()"
+          (blur)="onHotelAddressBlur()"
+          [placeholder]="t('booking.hotelAddressPlaceholder')"
+          autocomplete="off" />
+        <div class="suggestions" *ngIf="showHotelSuggestions">
+          <button
+            class="suggestion-item"
+            type="button"
+            *ngFor="let s of hotelSuggestions"
+            (mousedown)="pickHotelSuggestion($event, s)">
+            {{ s.description }}
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label">{{ t('common.from') }}</div>
+        <div class="readonly">{{ fromName }}</div>
+      </div>
+      <div class="field">
+        <div class="label">{{ t('common.to') }}</div>
+        <div class="readonly">{{ toName }}</div>
+      </div>
+
+      <div class="field">
+        <div class="label">{{ t('booking.fullName') }}</div>
+        <input [(ngModel)]="fullName" [placeholder]="t('booking.fullNamePlaceholder')" />
+      </div>
+      <div class="field">
+        <div class="label">{{ t('booking.email') }}</div>
+        <input [(ngModel)]="email" [placeholder]="t('booking.emailPlaceholder')" />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <div class="label">{{ t('booking.phone') }}</div>
+          <input [(ngModel)]="phone" [placeholder]="t('booking.phonePlaceholder')" />
+        </div>
+        <div class="field">
+          <div class="label">{{ t('transferBooking.pnr') }}</div>
+          <input [(ngModel)]="pnrNo" [placeholder]="t('booking.optional')" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <div class="label">{{ t('common.date') }}</div>
+          <div class="readonly">{{ date }}</div>
+        </div>
+        <div class="field">
+          <div class="label">{{ t('transferBooking.arrivalTime') }}</div>
+          <div class="readonly">{{ time }}</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <div class="label">{{ t('booking.guestCount') }}</div>
+          <div class="readonly">{{ pax }}</div>
+        </div>
+        <div class="field toggle">
+          <div class="label">{{ t('transferBooking.meetGreet') }}</div>
+          <label class="switch">
+            <input type="checkbox" [(ngModel)]="meetGreet" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label">{{ t('booking.moreInformation') }}</div>
+        <textarea [(ngModel)]="moreInfo" rows="4" [placeholder]="t('booking.moreInformationPlaceholder')"></textarea>
+      </div>
+
+      <div class="error" *ngIf="error">{{ error }}</div>
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-footer class="sticky-cta">
+  <div class="total">
+    <div class="total-left">{{ t('booking.total') }} :</div>
+    <div class="total-right">{{ formatPrice(total, currency) }}</div>
+  </div>
+  <button class="submit" (click)="submit()" [disabled]="loading">
+    {{ loading ? t('booking.sending') : t('booking.completeReservation') }}
+  </button>
+</ion-footer>

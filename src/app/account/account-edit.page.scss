@@ -1,0 +1,50 @@
+.acc-form {
+  --background: #f6f8fb;
+}
+
+.card {
+  margin: 14px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.field {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #445;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: var(--app-brand-gradient);
+  color: #fff;
+  font-weight: 700;
+  padding: 11px 12px;
+  margin-top: 6px;
+  box-shadow: 0 12px 24px var(--app-brand-shadow);
+}
+
+.hint {
+  text-align: center;
+  color: #667085;
+  font-size: 13px;
+}

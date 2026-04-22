@@ -1,0 +1,383 @@
+﻿{
+    "common":  {
+                   "loading":  "Wird geladen...",
+                   "refresh":  "Aktualisieren",
+                   "seeAll":  "Alle anzeigen",
+                   "none":  "-",
+                   "code":  "Code",
+                   "status":  "Status",
+                   "date":  "Datum",
+                   "time":  "Uhrzeit",
+                   "person":  "Person",
+                   "createdAt":  "Erstellt",
+                   "title":  "Titel",
+                   "city":  "Stadt",
+                   "slug":  "Slug",
+                   "from":  "Von",
+                   "to":  "Nach",
+                   "ok":  "OK",
+                   "error":  "Fehler"
+               },
+    "tabs":  {
+                 "home":  "Start",
+                 "favorites":  "Favoriten",
+                 "support":  "Support",
+                 "reservations":  "Reservierungen",
+                 "account":  "Konto"
+             },
+    "auth":  {
+                 "login":  {
+                               "title":  "Anmelden",
+                               "subtitle":  "Bei Ihrem Konto anmelden",
+                               "button":  "Anmelden",
+                               "loading":  "Anmeldung lauft...",
+                               "toRegister":  "Registrieren",
+                               "failed":  "Anmeldung fehlgeschlagen.",
+                               "heroTitle":  "Hier einloggen",
+                               "heroSubtitle":  "Willkommen zuruck, wir haben dich vermisst!",
+                               "forgotPassword":  "Passwort vergessen?",
+                               "signIn":  "Einloggen",
+                               "toRegisterLong":  "Neues Konto erstellen",
+                               "continueAsGuest":  "Als Gast fortfahren"
+                           },
+                 "register":  {
+                                  "title":  "Registrieren",
+                                  "subtitle":  "Neues Konto erstellen",
+                                  "button":  "Registrieren",
+                                  "loading":  "Wird gespeichert...",
+                                  "toLogin":  "Anmelden",
+                                  "passwordShort":  "Passwort muss mindestens 6 Zeichen haben.",
+                                  "failed":  "Registrierung fehlgeschlagen.",
+                                  "heroTitle":  "Konto erstellen",
+                                  "heroSubtitle":  "In wenigen Schritten starten",
+                                  "signUp":  "Registrieren",
+                                  "toLoginLong":  "Ich habe schon ein Konto"
+                              },
+                 "email":  "E-Mail",
+                 "password":  "Passwort",
+                 "emailPlaceholder":  "mail@beispiel.com",
+                 "passwordPlaceholder":  "Mindestens 6 Zeichen",
+                 "missingInfoTitle":  "Fehlende Information",
+                 "missingInfoText":  "E-Mail und Passwort eingeben.",
+                 "errorTitle":  "Fehler",
+                 "firstName":  "Vorname",
+                 "lastName":  "Nachname",
+                 "forgot":  {
+                                "failed":  "Passwort konnte nicht zuruckgesetzt werden.",
+                                "sendCodeFailed":  "Code konnte nicht gesendet werden.",
+                                "loading":  "Wird aktualisiert...",
+                                "codeSentTitle":  "Code Gesendet",
+                                "newPassword":  "Neues Passwort",
+                                "confirmPassword":  "Neues Passwort (Wiederholen)",
+                                "submit":  "Passwort Zurucksetzen",
+                                "backToLogin":  "Zuruck zum Login",
+                                "sendingCode":  "Code wird gesendet...",
+                                "successText":  "Sie konnen sich mit dem neuen Passwort anmelden.",
+                                "fillAllFields":  "Bitte alle Felder ausfullen.",
+                                "sendCode":  "Code Senden",
+                                "codeSentText":  "Ein Reset-Code wurde an Ihre E-Mail gesendet.",
+                                "code":  "Bestatigungscode",
+                                "heroTitle":  "Passwort Vergessen",
+                                "heroSubtitle":  "Code an E-Mail senden und Passwort zurucksetzen",
+                                "successTitle":  "Passwort Aktualisiert",
+                                "passwordMismatch":  "Passworter stimmen nicht uberein.",
+                                "emailRequired":  "Bitte E-Mail eingeben."
+                            },
+                 "loginRequiredTitle":  "Anmeldung erforderlich",
+                 "loginRequiredText":  "Bitte melden Sie sich an, um diese Seite zu sehen."
+             },
+    "referral":  {
+                     "title":  "Empfehlung",
+                     "myCode":  "Ihr Empfehlungscode",
+                     "points":  "Punkte",
+                     "enterCodeTitle":  "Empfehlungscode eingeben",
+                     "enterCodeText":  "Wenn Sie einen Code eingeben, erhalt der Besitzer +10 Punkte.",
+                     "code":  "Code",
+                     "codePlaceholder":  "Z. B.: PGABC123",
+                     "apply":  "Code anwenden",
+                     "skip":  "Uberspringen",
+                     "appliedTitle":  "Angewendet",
+                     "appliedText":  "Empfehlungscode gespeichert.",
+                     "applyFail":  "Code konnte nicht angewendet werden."
+                 },
+    "favorites":  {
+                      "title":  "Meine Favoriten",
+                      "activities":  "Aktivitaten",
+                      "businesses":  "Unternehmen",
+                      "emptyActivities":  "Keine Favorit-Aktivitaten.",
+                      "emptyBusinesses":  "Keine Favorit-Unternehmen.",
+                      "loadFail":  "Favoriten konnten nicht geladen werden."
+                  },
+    "content":  {
+                    "defaultTitle":  "Inhalt",
+                    "notFound":  "Inhalt nicht gefunden.",
+                    "loadFail":  "Inhalt konnte nicht geladen werden."
+                },
+    "reservations":  {
+                         "title":  "Meine Termine",
+                         "upcoming":  "Kommend",
+                         "past":  "Vergangen",
+                         "emptyUpcoming":  "Kein kommender Termin gefunden.",
+                         "emptyPast":  "Kein vergangener Termin gefunden.",
+                         "loadFail":  "Termine konnten nicht geladen werden.",
+                         "detailTitle":  "Termindetail",
+                         "detailMissing":  "Termininformation fehlt.",
+                         "detailLoadFail":  "Termindetail konnte nicht geladen werden.",
+                         "type":  {
+                                      "activity":  "Aktivitat",
+                                      "transfer":  "Transfer",
+                                      "business":  "Unternehmen",
+                                      "tour":  "Tour",
+                                      "car":  "Mietwagen",
+                                      "default":  "Termin"
+                                  },
+                         "status":  {
+                                        "approved":  "Bestatigt",
+                                        "pending":  "Ausstehend",
+                                        "canceled":  "Storniert",
+                                        "completed":  "Abgeschlossen"
+                                    },
+                         "sections":  {
+                                          "activity":  "Aktivitat",
+                                          "business":  "Unternehmen",
+                                          "transfer":  "Transfer",
+                                          "tour":  "Tour",
+                                          "car":  "Mietwagen"
+                                      },
+                         "district":  "Bezirk",
+                         "endDate":  "Enddatum",
+                         "days":  "Tage"
+                     },
+    "booking":  {
+                    "hotelAddress":  "Hoteladresse",
+                    "hotelAddressPlaceholder":  "Hotel / Adresse",
+                    "fullName":  "Vor- und Nachname",
+                    "fullNamePlaceholder":  "Vor- und Nachname",
+                    "email":  "E-Mail",
+                    "emailPlaceholder":  "beispiel@mail.com",
+                    "phone":  "Telefon",
+                    "phonePlaceholder":  "+90 5xx xxx xx xx",
+                    "guestCount":  "Anzahl Gaste",
+                    "moreInformation":  "Weitere Informationen",
+                    "moreInformationPlaceholder":  "Zusatzliche Informationen...",
+                    "total":  "Gesamt",
+                    "sending":  "Wird gesendet...",
+                    "completeReservation":  "Reservierung abschliessen",
+                    "optional":  "Optional"
+                },
+    "transferBooking":  {
+                            "brandSub":  "Your friend in town",
+                            "customerSatisfaction":  "Kundenzufriedenheit",
+                            "selectedDate":  "Ausgewahltes Datum",
+                            "arrivalTime":  "Ankunftszeit",
+                            "meetGreet":  "Meet & Greet",
+                            "pnr":  "PNR-Nr."
+                        },
+    "carBooking":  {
+                       "title":  "Autoreservierung",
+                       "carFallback":  "Auto",
+                       "perDay":  "Tag",
+                       "startDate":  "Startdatum",
+                       "endDate":  "Enddatum",
+                       "pickupTime":  "Abholzeit",
+                       "pickupDropoff":  "Abholung / Ruckgabe",
+                       "note":  "Notiz",
+                       "day":  "Tag",
+                       "pickup":  "Abholung",
+                       "dropoff":  "Ruckgabe"
+                     },
+    "folder":  {
+                   "changeLocation":  "Standort andern",
+                   "tabTransfer":  "Transfer",
+                   "tabCar":  "Auto",
+                   "selectCityDistrict":  "Stadt / Bezirk auswahlen",
+                   "districtNotFound":  "Bezirk nicht gefunden",
+                   "transferFrom":  "Abfahrtsort",
+                   "transferTo":  "Zielort",
+                   "transferDate":  "Abfahrtsdatum",
+                   "transferTime":  "Abfahrtszeit",
+                   "pax":  "Personenzahl",
+                   "fromPlaceholder":  "Von",
+                   "toPlaceholder":  "Nach",
+                   "searching":  "Wird gesucht...",
+                   "searchTransfer":  "Transfer finden ›",
+                   "carCity":  "Stadt",
+                   "carSelectCity":  "Stadt auswahlen",
+                   "carDate":  "Abholdatum",
+                   "carTime":  "Abholzeit",
+                   "note":  "Notiz",
+                   "optional":  "Optional",
+                   "searchCar":  "Auto finden ›",
+                   "nearbyActivities":  "Aktivitaten in der Nahe",
+                   "nearbyBusinesses":  "Unternehmen in der Nahe",
+                   "discountSuffix":  "Rabatt",
+                   "emptyResult":  "Kein Ergebnis.",
+                   "cityTitle":  "Stadt",
+                   "citiesLoadFail":  "Stadte konnten nicht geladen werden.",
+                   "modal":  {
+                                 "searchResults":  "Suchergebnisse",
+                                 "typeToSearch":  "Zum Suchen tippen.",
+                                 "location":  "Standort",
+                                 "noResult":  "Kein Ergebnis gefunden.",
+                                 "districtCount":  "bezirk",
+                                 "selectFromTitle":  "Abfahrtsort auswahlen",
+                                 "selectFromPlaceholder":  "Von: Standort eingeben",
+                                 "selectToTitle":  "Zielort auswahlen",
+                                 "selectToPlaceholder":  "Nach: Standort eingeben",
+                                 "selectCityTitle":  "Stadt auswahlen",
+                                 "selectCityPlaceholder":  "Stadt oder Bezirk eingeben"
+                             },
+                   "errors":  {
+                                  "selectPoints":  "Bitte Abfahrts- und Zielort auswahlen.",
+                                  "coordinatesMissing":  "Standortkoordinaten konnten nicht ermittelt werden. Bitte andere Auswahl treffen."
+                              },
+                   "fallback":  {
+                                    "dailyTours":  "Tagestouren",
+                                    "cityTour":  "Stadtrundfahrt",
+                                    "restaurant":  "Restaurant",
+                                    "shopping":  "Einkaufen",
+                                    "realEstate":  "Immobilien",
+                                    "healthServices":  "Gesundheitsdienste",
+                                    "personalCare":  "Personliche Pflege"
+                                }
+               },
+    "carSearch":  {
+                      "title":  "Mietwagen",
+                      "spec":  {
+                                   "fuel":  "Kraftstoff",
+                                   "transmission":  "Getriebe",
+                                   "age":  "Alter",
+                                   "kmDay":  "Km/Tag",
+                                   "deposit":  "Kaution"
+                               },
+                      "rented":  "mal gemietet.",
+                      "freeCancel":  "Kostenlose Stornierung",
+                      "dailyPrice":  "Tagespreis",
+                      "detail":  "Detail",
+                      "rentNow":  "Jetzt mieten",
+                      "loadMore":  "Mehr laden"
+                  },
+    "transferResults":  {
+                            "title":  "Transfer",
+                            "pax":  "person",
+                            "maxLuggage":  "Max",
+                            "luggage":  "Gepack",
+                            "maxPeople":  "Max",
+                            "person":  "Person",
+                            "privateDriver":  "Privater Fahrer",
+                            "freeServices":  "Kostenlose Leistungen",
+                            "services":  {
+                                             "privateVehicle":  "Privatfahrzeug fur Sie",
+                                             "support":  "24/7 Experten-Support",
+                                             "freeCancel":  "Kostenlose Stornierung und Anderung"
+                                         },
+                            "selectNow":  "Jetzt auswahlen",
+                            "policy":  {
+                                           "title":  "Flexible Buchungsrichtlinie",
+                                           "text":  "Kostenlose Stornierung bis 24 Stunden vor Abholung."
+                                       },
+                            "reliable":  {
+                                             "title":  "Bewahrt und zuverlassig",
+                                             "text":  "Professionelle Fahrer und 24/7 Support."
+                                         },
+                            "priceInfo":  {
+                                              "title":  "Transparente Preise",
+                                              "text":  "Ihr Preis wird vorab bestatigt, ohne versteckte Kosten."
+                                          },
+                            "errors":  {
+                                           "noPoints":  "Transferpunkt wurde nicht ausgewahlt.",
+                                           "loadFailed":  "Ergebnisse konnten nicht geladen werden."
+                                       }
+                        },
+    "support":  {
+                    "title":  "Support System",
+                    "createTitle":  "Neues Ticket erstellen",
+                    "subject":  "Betreff",
+                    "message":  "Nachricht",
+                    "subjectPlaceholder":  "Beispiel: Reservierungsproblem",
+                    "messagePlaceholder":  "Details schreiben",
+                    "createButton":  "Support-Ticket erstellen",
+                    "sending":  "Wird gesendet...",
+                    "myTickets":  "Meine Tickets",
+                    "filter":  {
+                                   "open":  "Unbeantwortet",
+                                   "answered":  "Beantwortet"
+                               },
+                    "status":  {
+                                   "answered":  "Beantwortet",
+                                   "waiting":  "Wartet auf Antwort"
+                               },
+                    "newAnswer":  "Neue Antwort",
+                    "answeredAt":  "Beantwortet am",
+                    "empty":  "In diesem Status gibt es keine Tickets.",
+                    "validation":  {
+                                       "subjectMin":  "Betreff muss mindestens 3 Zeichen haben.",
+                                       "messageMin":  "Nachricht muss mindestens 5 Zeichen haben.",
+                                       "createFail":  "Support-Ticket konnte nicht erstellt werden.",
+                                       "emptyMessage":  "Bitte Nachricht schreiben.",
+                                       "sendFail":  "Nachricht konnte nicht gesendet werden."
+                                   },
+                    "detail":  {
+                                   "title":  "Support-Detail",
+                                   "requestDate":  "Anfragedatum",
+                                   "answerDate":  "Antwortdatum",
+                                   "replyPlaceholder":  "Neue Nachricht fur dieses Ticket schreiben",
+                                   "send":  "Nachricht senden",
+                                   "notFound":  "Support-Ticket nicht gefunden.",
+                                   "team":  "Support-Team",
+                                   "you":  "Sie"
+                               }
+                },
+    "account":  {
+                    "title":  "Profil",
+                    "language":  "Sprache",
+                    "defaultUser":  "Benutzer",
+                    "edit":  {
+                                 "title":  "Personliche Daten bearbeiten",
+                                 "email":  "E-Mail",
+                                 "fullName":  "Vollstandiger Name",
+                                 "phone":  "Telefon",
+                                 "save":  "Speichern",
+                                 "saving":  "Wird gespeichert...",
+                                 "saved":  "Ihre Daten wurden aktualisiert.",
+                                 "saveFail":  "Daten konnten nicht aktualisiert werden."
+                             },
+                    "password":  {
+                                     "title":  "Passwort andern",
+                                     "current":  "Aktuelles Passwort",
+                                     "new":  "Neues Passwort",
+                                     "confirm":  "Neues Passwort (Wiederholung)",
+                                     "update":  "Passwort aktualisieren",
+                                     "updating":  "Wird aktualisiert...",
+                                     "required":  "Bitte alle Felder ausfullen.",
+                                     "mismatch":  "Neue Passwortfelder stimmen nicht uberein.",
+                                     "tooShort":  "Neues Passwort muss mindestens 6 Zeichen haben.",
+                                     "updated":  "Ihr Passwort wurde aktualisiert.",
+                                     "updateFail":  "Passwort konnte nicht aktualisiert werden."
+                                 },
+                    "pointsPage":  {
+                                       "title":  "Punkteverwaltung",
+                                       "myPoints":  "Meine aktuellen Punkte",
+                                       "myCode":  "Mein Empfehlungscode",
+                                       "openReferral":  "Meinen Empfehlungscode anzeigen"
+                                   },
+                    "sections":  {
+                                     "info":  "Kontoinformationen",
+                                     "app":  "Anwendung",
+                                     "corporate":  "Unternehmen",
+                                     "legal":  "Rechtliches"
+                                 },
+                    "actions":  {
+                                    "editProfile":  "Personliche Daten bearbeiten",
+                                    "changePassword":  "Passwort andern",
+                                    "favorites":  "Meine Favoriten",
+                                    "points":  "Meine Einnahmen anzeigen",
+                                    "support":  "Support",
+                                    "logout":  "Abmelden"
+                                },
+                    "empty":  {
+                                  "corporate":  "Keine Unternehmensinhalte gefunden.",
+                                  "contracts":  "Kein Vertragstext gefunden."
+                              }
+                }
+}

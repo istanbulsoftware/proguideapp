@@ -1,0 +1,17 @@
+// For information on how to create your own theme, please refer to:
+// https://ionicframework.com/docs/theming/
+
+:root {
+  --app-brand-1: #ff2d86;
+  --app-brand-2: #ff6a1a;
+  --app-brand-gradient: linear-gradient(90deg, var(--app-brand-1), var(--app-brand-2));
+  --app-brand-gradient-soft: linear-gradient(135deg, rgba(255, 45, 134, 0.14), rgba(255, 106, 26, 0.14));
+  --app-brand-shadow: rgba(255, 45, 134, 0.24);
+
+  --ion-color-primary: #ff2d86;
+  --ion-color-primary-rgb: 255, 45, 134;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #e02876;
+  --ion-color-primary-tint: #ff4492;
+}

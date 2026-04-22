@@ -1,0 +1,41 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" mode="md"  ></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'support.detail.title' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="support-detail">
+  <div class="card" *ngIf="loading">{{ 'common.loading' | translate }}</div>
+
+  <div class="card" *ngIf="!loading && item">
+    <div class="head">
+      <div class="subject">{{ item?.subject || '-' }}</div>
+      <div class="status" [class.answered]="item?.status === 'answered'">{{ statusText() }}</div>
+    </div>
+
+    <div class="meta">{{ 'support.detail.requestDate' | translate }}: {{ formatDate(item?.createdAt) }}</div>
+    <div class="meta" *ngIf="item?.answeredAt">{{ 'support.detail.answerDate' | translate }}: {{ formatDate(item?.answeredAt) }}</div>
+
+    <div class="reply-box">
+      <textarea class="reply-input" rows="3" [(ngModel)]="newMessage" [placeholder]="'support.detail.replyPlaceholder' | translate"></textarea>
+      <button class="reply-btn" type="button" [disabled]="sending" (click)="sendMessage()">
+        {{ sending ? ('support.sending' | translate) : ('support.detail.send' | translate) }}
+      </button>
+    </div>
+
+    <div class="chat-wrap">
+      <div class="bubble-row" *ngFor="let message of orderedMessages()" [class.admin]="isAdminMessage(message)">
+        <div class="bubble-label">{{ senderLabel(message) }}</div>
+        <div class="bubble" [class.admin-bubble]="isAdminMessage(message)" [class.user-bubble]="!isAdminMessage(message)">
+          <div class="bubble-text">{{ message?.body || '' }}</div>
+          <div class="bubble-time">{{ formatDate(message?.createdAt) }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="!loading && !item">{{ 'support.detail.notFound' | translate }}</div>
+</ion-content>

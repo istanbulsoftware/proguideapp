@@ -1,0 +1,277 @@
+﻿<ion-header class="ion-no-border">
+  <ion-toolbar class="td-toolbar td-toolbar--overlay">
+    <ion-buttons slot="start">
+      <ion-back-button text="" mode="md" color="dark" [defaultHref]="backUrl"></ion-back-button>
+    </ion-buttons>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="top-ico" aria-label="share" disabled>
+        <ion-icon name="share-social-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" class="top-ico" aria-label="favorite" (click)="toggleFavorite()" [disabled]="!item || item?.__favLoading">
+        <ion-icon [name]="favoriteIcon()" [class.fav-on]="item?.isFavorite"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="td-page" [fullscreen]="true">
+  <div class="pad" *ngIf="loading">{{ ui('loading') }}</div>
+  <div class="pad" *ngIf="!loading && error">{{ error }}</div>
+
+  <ng-container *ngIf="!loading && item">
+    <!-- Cover -->
+    <div class="cover">
+      <img
+        class="cover-img"
+        [src]="item?.coverImage?.url ? resolveUrl(item.coverImage.url) : 'https://images.unsplash.com/photo-1600508774634-4e11d34730e2?auto=format&fit=crop&w=1400&q=60'"
+        [alt]="textFrom(item, 'title') || ui('business')"
+      />
+    </div>
+
+    <!-- Title Row -->
+    <div class="title-row">
+      <div class="title-left">
+        <div class="title">{{ textFrom(item, 'title') || ui('business') }}</div>
+      </div>
+
+      <div class="title-right">
+        <div class="stars">
+          <ion-icon *ngFor="let s of starIcons(item.ratingAvg || 0)" [name]="s"></ion-icon>
+        </div>
+
+        <div class="meta">
+          <div class="meta-line">({{ item.ratingCount || 0 }} {{ ui('comments') }})</div>
+          <div class="meta-line">
+            <ion-icon class="eye" name="eye-outline"></ion-icon>
+            <span>{{ item.visitCount || 0 }} {{ ui('visits') }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chip -->
+    <div class="chip-row">
+      <div class="chip">
+        <span class="chip-ico"></span>
+        <span>{{ textFrom(item, 'type') || ui('business') }}</span>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="desc">
+      <div class="desc-head">
+        <div class="desc-kicker">{{ ui('detailInfo') }}</div>
+        <div class="desc-loc">{{ (textFrom(item, 'city') || '') + (textFrom(item, 'town') ? ' / ' + textFrom(item, 'town') : '') }}</div>
+      </div>
+      <div
+        class="desc-rich"
+        [class.collapsed]="!descExpanded && descCanToggle()"
+        [innerHTML]="toRichHtml(descSource())"></div>
+
+      <button class="btn-soft" type="button" (click)="toggleDesc()" *ngIf="descCanToggle()">
+        {{ descExpanded ? ui('hide') : ui('showAll') }}
+      </button>
+    </div>
+
+    <!-- Social -->
+    <div class="social">
+      <button
+        type="button"
+        class="soc-btn fb"
+        [class.disabled]="!socialUrl('facebook')"
+        (click)="openSocial('facebook')"
+        [attr.aria-disabled]="!socialUrl('facebook')">
+        <ion-icon name="logo-facebook"></ion-icon>
+      </button>
+      <button
+        type="button"
+        class="soc-btn ig"
+        [class.disabled]="!socialUrl('instagram')"
+        (click)="openSocial('instagram')"
+        [attr.aria-disabled]="!socialUrl('instagram')">
+        <ion-icon name="logo-instagram"></ion-icon>
+      </button>
+      <button
+        type="button"
+        class="soc-btn wa"
+        [class.disabled]="!socialUrl('whatsapp')"
+        (click)="openSocial('whatsapp')"
+        [attr.aria-disabled]="!socialUrl('whatsapp')">
+        <ion-icon name="logo-whatsapp"></ion-icon>
+      </button>
+      <button
+        type="button"
+        class="soc-btn web"
+        [class.disabled]="!socialUrl('website')"
+        (click)="openSocial('website')"
+        [attr.aria-disabled]="!socialUrl('website')">
+        <ion-icon name="globe-outline"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Pickup/Dropoff -->
+    <div class="pickup">
+      <div class="pickup-ico">
+        <ion-icon name="car-outline"></ion-icon>
+      </div>
+      <div class="pickup-body">
+        <div class="pickup-title">{{ ui('pickupDropoff') }}</div>
+        <div class="pickup-sub">
+          {{
+            textFrom(item, 'pickupDropoffText')
+              || (item.pickupDropoffFree ? ui('pickupDefaultFree') : ui('pickupDefaultMissing'))
+          }}
+        </div>
+      </div>
+      <div class="pickup-badge" *ngIf="item.pickupDropoffFree">{{ ui('free') }}</div>
+    </div>
+
+    <!-- Photos -->
+    <div class="photos">
+      <div class="photos-title">{{ ui('photos') }}</div>
+
+      <div class="photos-grid" *ngIf="gallery.length; else photosPlaceholder">
+        <div
+          class="photo"
+          *ngFor="let p of gallery.slice(0, 6); let idx = index"
+          (click)="openGallery(idx)"
+          [style.backgroundImage]="'url(' + p + ')'"
+          [class.more]="idx === 5 && gallery.length > 6">
+          <div class="photo-more" *ngIf="idx === 5 && gallery.length > 6">
+            +{{ gallery.length - 5 }}
+          </div>
+        </div>
+      </div>
+
+      <ng-template #photosPlaceholder>
+        <div class="photos-grid">
+          <div class="photo ph1"></div>
+          <div class="photo ph2"></div>
+          <div class="photo ph3"></div>
+          <div class="photo ph4"></div>
+          <div class="photo ph5"></div>
+          <div class="photo ph6 more">
+            <div class="photo-more">+0</div>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Rate -->
+    <div class="rate-block">
+      <div class="rate-title">{{ ui('rateTap') }}</div>
+      <div class="rate-stars">
+        <ion-icon *ngFor="let s of starIcons(0)" [name]="s"></ion-icon>
+      </div>
+
+      <button class="comment-btn" type="button" disabled>
+        <ion-icon name="create-outline"></ion-icon>
+        <span>{{ ui('writeComment') }}</span>
+      </button>
+
+      <div class="score-row">
+        <div class="score">{{ (item.ratingAvg || 0).toFixed(2) }}</div>
+        <div class="score-meta">
+          <div class="rev">({{ ui('reviews') }}: {{ item.ratingCount || 0 }})</div>
+          <div class="stars big">
+            <ion-icon *ngFor="let s of starIcons(item.ratingAvg || 0)" [name]="s"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Distribution -->
+    <div class="dist">
+      <div class="dist-title">{{ ui('ratingDist') }}</div>
+
+      <div class="dist-row" *ngFor="let row of distRows">
+        <div class="n">{{ row.count }}</div>
+        <div class="t">{{ distLabel(row.stars) }}</div>
+        <div class="bar"><span [style.width.%]="percent(row.stars)"></span></div>
+      </div>
+    </div>
+
+    <!-- Comments -->
+    <div class="others">
+      <div class="others-title">{{ ui('whatOthersSay') }}</div>
+
+      <div class="review-card" *ngFor="let r of reviews">
+        <div class="avatar">{{ initials(r.fullName) }}</div>
+        <div class="r-body">
+          <div class="r-top">
+            <div class="r-stars">
+              <ion-icon *ngFor="let s of starIcons(r.rating || 0)" [name]="s"></ion-icon>
+            </div>
+            <div class="r-date">{{ formatDate(r.createdAt) }}</div>
+          </div>
+          <div class="r-name">{{ r.fullName || ui('guest') }}</div>
+          <div class="r-text" [innerHTML]="toRichHtml(text(r.comment) || '')"></div>
+        </div>
+      </div>
+
+      <div class="pad" *ngIf="!reviewsLoading && !(reviews || []).length">{{ ui('noComments') }}</div>
+    </div>
+
+    <!-- Recommended -->
+    <div class="rec" *ngIf="recommended.length">
+      <div class="rec-title">{{ ui('recommended') }}</div>
+      <div class="bottom-grid">
+      <div class="mini-card" *ngFor="let it of recommended" [routerLink]="['/business', it.slug]">
+        <div class="mini-img">
+          <img
+            [src]="it?.coverImage?.url ? resolveUrl(it.coverImage.url) : 'https://images.unsplash.com/photo-1549476464-37392f717541?auto=format&fit=crop&w=800&q=60'"
+            [alt]="textFrom(it, 'title') || ui('business')"
+          />
+          <div class="off">{{ ui('recommended') }}</div>
+        </div>
+        <div class="mini-body">
+          <div class="mini-title">{{ textFrom(it, 'title') || ui('business') }}</div>
+          <div class="mini-foot">
+            <div class="mini-price">{{ textFrom(it, 'city') || textFrom(item, 'city') || '' }}</div>
+            <button class="go" type="button">
+              <ion-icon name="chevron-forward-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="pad"></div>
+  </ng-container>
+</ion-content>
+
+<ion-footer class="sticky-cta" *ngIf="!loading && item">
+  <button class="reserve-btn" type="button" (click)="openReservation()">{{ ui('reserve') }}</button>
+</ion-footer>
+
+<div class="lightbox" *ngIf="lightboxOpen" (click)="closeGallery()">
+  <div class="lightbox-top" (click)="$event.stopPropagation()">
+    <div class="lightbox-count">{{ lightboxIndex + 1 }} / {{ gallery.length }}</div>
+    <div class="lightbox-actions">
+      <button class="lightbox-btn" type="button" (click)="resetLightboxZoom($event)">1x</button>
+      <button class="lightbox-btn" type="button" (click)="closeGallery()">Kapat</button>
+    </div>
+  </div>
+
+  <button class="lightbox-nav prev" type="button" (click)="prevGalleryImage($event)" *ngIf="gallery.length > 1">‹</button>
+  <button class="lightbox-nav next" type="button" (click)="nextGalleryImage($event)" *ngIf="gallery.length > 1">›</button>
+
+  <div
+    class="lightbox-stage"
+    (click)="$event.stopPropagation()"
+    (wheel)="onLightboxWheel($event)"
+    (touchstart)="onLightboxTouchStart($event)"
+    (touchmove)="onLightboxTouchMove($event)"
+    (touchend)="onLightboxTouchEnd($event)"
+    (touchcancel)="onLightboxTouchEnd($event)">
+    <img
+      class="lightbox-img"
+      [src]="gallery[lightboxIndex]"
+      alt=""
+      [style.transform]="'scale(' + lightboxScale + ')'"
+    />
+  </div>
+</div>
+

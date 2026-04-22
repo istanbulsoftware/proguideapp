@@ -1,0 +1,180 @@
+.biz {
+  padding: 12px 14px 24px;
+  background: #f3f3f3;
+  min-height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #f3f3f3;
+  padding: 10px 0 8px;
+}
+
+.back-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  font-size: 18px;
+}
+
+.title {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 6px 2px 10px;
+  margin: 6px 0 10px;
+}
+
+.badge {
+  border: none;
+  background: #fff;
+  color: #111;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+}
+
+.badge.active {
+  background: #111;
+  color: #fff;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.card {
+  text-align: left;
+  border: none;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  padding: 0;
+  position: relative;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.fav-btn ion-icon {
+  font-size: 19px;
+  color: #45556c;
+}
+
+.fav-btn ion-icon.active {
+  color: #e0245e;
+}
+
+.fav-btn.disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.img {
+  height: 160px;
+  background: linear-gradient(135deg, #ffb347, #ffcc33);
+  background-size: cover;
+  background-position: center;
+}
+
+.img.has {
+  background: #eee;
+  background-size: cover;
+  background-position: center;
+}
+
+.body {
+  padding: 10px 12px 12px;
+}
+
+.chev {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.04);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: #444;
+}
+
+.name {
+  font-weight: 900;
+  font-size: 15px;
+}
+
+.sub {
+  margin-top: 2px;
+  font-weight: 700;
+  color: #666;
+  font-size: 12px;
+}
+
+.meta {
+  margin-top: 8px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.type {
+  font-size: 11px;
+  font-weight: 800;
+  background: #f2f2f2;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+.rate {
+  font-size: 11px;
+  font-weight: 800;
+  color: #444;
+}
+
+.load-more {
+  margin-top: 14px;
+  width: 100%;
+  border: none;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  font-weight: 700;
+}

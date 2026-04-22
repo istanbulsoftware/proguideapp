@@ -1,0 +1,60 @@
+﻿<ion-content [fullscreen]="true">
+  <div class="car-search">
+    <div class="header">
+      <button class="back-btn" (click)="goBack()">&larr;</button>
+      <div class="title">{{ 'carSearch.title' | translate }}</div>
+    </div>
+
+    <div class="car-list">
+      <div class="car-card" *ngFor="let car of cars">
+        <div class="car-row">
+          <div class="car-left">
+            <div class="car-title">{{ text(car.title) }}</div>
+            <img class="car-img" [src]="resolveUrl(car?.coverImage?.url || car?.image)" alt="" />
+          </div>
+          <div class="car-right">
+            <div class="spec-row">
+              <span class="spec">{{ 'carSearch.spec.fuel' | translate }}: {{ text(car.fuelType) || '-' }}</span>
+              <span class="spec">{{ 'carSearch.spec.transmission' | translate }}: {{ text(car.transmission) || '-' }}</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec">{{ 'carSearch.spec.age' | translate }}: {{ car.minAge || '-' }}+</span>
+              <span class="spec">{{ 'carSearch.spec.kmDay' | translate }}: {{ car.kmPerDay || '-' }} km</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec">{{ 'carSearch.spec.deposit' | translate }}: {{ car.deposit || '-' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-meta">
+          <div class="meta-left">
+            <div class="pin">{{ text(car.city) || '-' }}</div>
+            <div class="rented">{{ car.rentCount || 0 }} {{ 'carSearch.rented' | translate }}</div>
+            <div class="free" *ngIf="car.freeCancel">{{ 'carSearch.freeCancel' | translate }}</div>
+          </div>
+          <div class="meta-right">
+            <div class="rating">
+              <span class="score">{{ car.ratingAvg || 0 }}</span>
+              <span class="stars">★★★★★</span>
+              <span class="count">({{ car.ratingCount || 0 }})</span>
+            </div>
+            <div class="price">
+              <div class="total">{{ car.priceDaily || 0 }} {{ car.currency || 'TRY' }}</div>
+              <div class="daily">{{ 'carSearch.dailyPrice' | translate }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <span>{{ 'carSearch.detail' | translate }}</span>
+          <span>▾</span>
+        </div>
+
+        <button class="rent-btn" (click)="goBooking(car)">{{ 'carSearch.rentNow' | translate }} &rarr;</button>
+      </div>
+    </div>
+
+    <button class="load-more" *ngIf="cars.length < total" (click)="loadMore()">{{ 'carSearch.loadMore' | translate }}</button>
+  </div>
+</ion-content>

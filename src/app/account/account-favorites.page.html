@@ -1,0 +1,49 @@
+﻿<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" mode="md"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'favorites.title' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="fav">
+  <ion-segment [value]="segment" (ionChange)="segmentChanged($event)">
+    <ion-segment-button value="activity">
+      <ion-label>{{ 'favorites.activities' | translate }} ({{ totals.activities || 0 }})</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="business">
+      <ion-label>{{ 'favorites.businesses' | translate }} ({{ totals.businesses || 0 }})</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <div class="hint" *ngIf="loading">{{ 'common.loading' | translate }}</div>
+
+  <div class="list" *ngIf="!loading && segment === 'activity'">
+    <button class="card" *ngFor="let it of activities" (click)="openActivity(it)">
+      <div class="img" [style.backgroundImage]="it?.coverImage?.url ? 'url(' + resolveUrl(it.coverImage.url) + ')' : ''" [class.has]="!!it?.coverImage?.url"></div>
+      <div class="body">
+        <div class="name">{{ it?.title }}</div>
+        <div class="sub">{{ it?.city }}<span *ngIf="it?.town"> / {{ it.town }}</span></div>
+      </div>
+      <span class="fav-off" (click)="remove('activity', it); $event.stopPropagation();" [class.disabled]="it.__favLoading">
+        <ion-icon name="heart"></ion-icon>
+      </span>
+    </button>
+    <div class="empty" *ngIf="!activities.length">{{ 'favorites.emptyActivities' | translate }}</div>
+  </div>
+
+  <div class="list" *ngIf="!loading && segment === 'business'">
+    <button class="card" *ngFor="let it of businesses" (click)="openBusiness(it)">
+      <div class="img" [style.backgroundImage]="it?.coverImage?.url ? 'url(' + resolveUrl(it.coverImage.url) + ')' : ''" [class.has]="!!it?.coverImage?.url"></div>
+      <div class="body">
+        <div class="name">{{ it?.title }}</div>
+        <div class="sub">{{ it?.city }}<span *ngIf="it?.town"> / {{ it.town }}</span></div>
+      </div>
+      <span class="fav-off" (click)="remove('business', it); $event.stopPropagation();" [class.disabled]="it.__favLoading">
+        <ion-icon name="heart"></ion-icon>
+      </span>
+    </button>
+    <div class="empty" *ngIf="!businesses.length">{{ 'favorites.emptyBusinesses' | translate }}</div>
+  </div>
+</ion-content>

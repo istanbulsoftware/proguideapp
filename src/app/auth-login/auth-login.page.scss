@@ -1,0 +1,136 @@
+:host {
+  --auth-bg: #f7f7f8;
+  --auth-text: #141414;
+  --auth-muted: #6b6b70;
+  --auth-accent: #ff5a1f;
+}
+
+.au-page {
+  --background: radial-gradient(circle at 86% 6%, rgba(255, 90, 31, 0.06) 0, rgba(255, 90, 31, 0.06) 24%, transparent 24.2%),
+    radial-gradient(circle at 8% 96%, rgba(255, 90, 31, 0.05) 0, rgba(255, 90, 31, 0.05) 28%, transparent 28.2%),
+    var(--auth-bg);
+  color: var(--auth-text);
+}
+
+.auth-shell {
+  min-height: 100%;
+  padding: 34% 20px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 2px 0 14px;
+}
+
+.logo {
+  width: 170px;
+  max-width: 62vw;
+  height: auto;
+}
+
+.hero {
+  text-align: center;
+  margin: 4px 0 28px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+  color: var(--auth-accent);
+}
+
+.hero-subtitle {
+  margin: 14px auto 0;
+  max-width: 260px;
+  font-size: 18px;
+  line-height: 1.18;
+  font-weight: 800;
+  color: var(--auth-text);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input {
+  width: 100%;
+  height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 90, 31, 0.08);
+  color: var(--auth-text);
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+}
+
+.input::placeholder {
+  color: #77797d;
+  font-weight: 700;
+}
+
+.input:focus {
+  box-shadow: 0 0 0 2px rgba(255, 90, 31, 0.18);
+}
+
+.input-mail {
+  background: #fff;
+  border: 2px solid rgba(255, 90, 31, 0.9);
+}
+
+.forgot-link {
+  align-self: flex-end;
+  margin-top: -2px;
+  border: 0;
+  background: transparent;
+  color: var(--auth-accent);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 0;
+}
+
+.btn {
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--app-brand-gradient, linear-gradient(90deg, #ff2d86, #ff6a1a));
+  box-shadow: 0 10px 22px rgba(255, 90, 31, 0.24);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+}
+
+.bottom-link {
+  margin-top: 12px;
+  border: 0;
+  background: transparent;
+  color: #4f5054;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.guest-link {
+  margin-top: 4px;
+  color: #6f7178;
+}
+
+@media (max-width: 360px) {
+  .hero-title { font-size: 24px; }
+  .hero-subtitle { font-size: 16px; }
+  .btn { font-size: 16px; }
+}

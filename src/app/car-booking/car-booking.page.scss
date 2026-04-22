@@ -1,0 +1,208 @@
+.booking {
+  min-height: 100%;
+  background: #fff;
+  padding-bottom: calc(132px + env(safe-area-inset-bottom));
+}
+
+.back {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 10px);
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 24px;
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  z-index: 50;
+}
+
+.hero {
+  height: 160px;
+  background: linear-gradient(135deg, #ffcc33, #f39c12);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #111;
+}
+
+.brand {
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: 0.5px;
+}
+
+.sub {
+  margin-top: 2px;
+  font-size: 12px;
+  opacity: 0.85;
+  font-weight: 700;
+}
+
+.summary {
+  margin: -18px 14px 0;
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.car-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.car-img {
+  width: 110px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  background: #fff;
+}
+
+.car-title {
+  font-weight: 900;
+  font-size: 15px;
+}
+
+.car-city {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e88e5;
+}
+
+.car-price {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.form {
+  margin: 14px 14px 0;
+  display: grid;
+  gap: 12px;
+}
+
+.field .label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.field {
+  position: relative;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+}
+
+.readonly {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  outline: none;
+  background: #fafafa;
+  font-weight: 800;
+  color: #444;
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.suggestion-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #222;
+}
+
+.suggestion-item:last-child {
+  border-bottom: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.error {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d32f2f;
+}
+
+.total {
+  margin: 0 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.total .left {
+  font-weight: 900;
+  font-size: 14px;
+  color: #444;
+}
+
+.total .right {
+  font-weight: 900;
+  font-size: 20px;
+  color: #e91e63;
+}
+
+.submit {
+  margin: 0;
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: #111;
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.sticky-cta {
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+}

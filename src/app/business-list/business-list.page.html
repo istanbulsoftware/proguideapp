@@ -1,0 +1,40 @@
+﻿<ion-content [fullscreen]="true">
+  <div class="biz">
+    <div class="header">
+      <button class="back-btn" (click)="goBack()">&larr;</button>
+      <div class="title">{{ pageTitle }}</div>
+    </div>
+
+    <div class="badges" #badgesContainer>
+      <button
+        class="badge"
+        #badgeEl
+        *ngFor="let option of typeOptions"
+        [attr.data-type-value]="option.value"
+        [class.active]="isTypeActive(option)"
+        (click)="setType(option)">
+        {{ getTypeLabel(option) }}
+      </button>
+    </div>
+
+    <div class="list">
+      <button class="card" *ngFor="let it of items" (click)="openDetail(it)">
+        <span class="fav-btn" (click)="toggleFavorite($event, it)" [class.disabled]="it.__favLoading">
+          <ion-icon [name]="isFavorite(it) ? 'heart' : 'heart-outline'" [class.active]="isFavorite(it)"></ion-icon>
+        </span>
+        <div class="img" [style.backgroundImage]="it?.coverImage?.url ? 'url(' + resolveUrl(it.coverImage.url) + ')' : ''" [class.has]="!!it?.coverImage?.url"></div>
+        <div class="body">
+          <div class="name">{{ text(it?.title) }}</div>
+          <div class="sub">{{ text(it?.city) }}<span *ngIf="text(it?.town)"> / {{ text(it?.town) }}</span></div>
+          <div class="meta">
+            <span class="type" *ngIf="it?.type">{{ text(it.type) }}</span>
+            <span class="rate" *ngIf="(it?.ratingCount || 0) > 0">&#9733; {{ it.ratingAvg || 0 }} ({{ it.ratingCount || 0 }})</span>
+          </div>
+        </div>
+        <div class="chev">&rsaquo;</div>
+      </button>
+    </div>
+
+    <button class="load-more" *ngIf="items.length < total" (click)="loadMore()">Daha fazla</button>
+  </div>
+</ion-content>

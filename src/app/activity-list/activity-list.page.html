@@ -1,0 +1,37 @@
+﻿<ion-content [fullscreen]="true">
+  <div class="act">
+    <div class="header">
+      <button class="back-btn" (click)="goBack()">&larr;</button>
+      <div class="title">Aktiviteler</div>
+    </div>
+
+    <div class="hint" *ngIf="city || town">
+      {{ city }}<span *ngIf="town"> / {{ town }}</span>
+    </div>
+
+    <div class="list">
+      <button class="card" *ngFor="let it of items" (click)="openDetail(it)">
+        <span class="fav-btn" (click)="toggleFavorite($event, it)" [class.disabled]="it.__favLoading">
+          <ion-icon [name]="isFavorite(it) ? 'heart' : 'heart-outline'" [class.active]="isFavorite(it)"></ion-icon>
+        </span>
+        <div
+          class="img"
+          [style.backgroundImage]="it?.coverImage?.url ? 'url(' + resolveUrl(it.coverImage.url) + ')' : ''"
+          [class.has]="!!it?.coverImage?.url">
+        </div>
+        <div class="body">
+          <div class="name">{{ titleText(it) }}</div>
+          <div class="sub">{{ cityText(it) }}<span *ngIf="townText(it)"> / {{ townText(it) }}</span></div>
+          <div class="meta">
+            <span class="price" *ngIf="it?.priceFrom">{{ it.priceFrom }} {{ it.currency || 'EUR' }}</span>
+            <span class="rate" *ngIf="(it?.ratingCount || 0) > 0">&#9733; {{ it.ratingAvg || 0 }} ({{ it.ratingCount || 0 }})</span>
+          </div>
+        </div>
+        <div class="chev">&rsaquo;</div>
+      </button>
+    </div>
+
+    <div class="empty" *ngIf="!loading && !(items || []).length">Sonuc yok.</div>
+    <button class="load-more" *ngIf="items.length < total" (click)="loadMore()">Daha fazla</button>
+  </div>
+</ion-content>

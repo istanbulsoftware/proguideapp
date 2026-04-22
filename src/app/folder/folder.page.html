@@ -1,0 +1,379 @@
+﻿<ion-content [fullscreen]="true">
+  <div class="home">
+    <div class="topbar">
+      <div class="logo">
+        <img
+          *ngIf="!logoFailed"
+          class="logo-img"
+          [src]="logoSrc"
+          alt="ProGuide"
+          width="420"
+          height="150"
+          (error)="onLogoError()"
+        />
+        <div class="logo-mark" *ngIf="logoFailed">PROGUIDE</div>
+ 
+      </div>
+      <div class="location" (click)="openLocationPanel()">
+        <div class="location-text">
+          <div class="location-title">{{ selectedLocationLabel }}</div>
+          <div class="location-sub">{{ 'folder.changeLocation' | translate }}</div>
+        </div>
+        <img class="location-ico" src="assets/location.png" alt="" aria-hidden="true" />
+      </div>
+    </div>
+
+    <div class="switcher">
+      <button class="chip" [class.active]="activeTab === 'transfer'" (click)="setTab('transfer')">{{ 'folder.tabTransfer' | translate }}</button>
+      <button class="chip" [class.active]="activeTab === 'car'" (click)="setTab('car')">{{ 'folder.tabCar' | translate }}</button>
+    </div>
+
+    <!-- Location side panel -->
+    <div class="location-panel-backdrop" *ngIf="locationPanelOpen" (click)="closeLocationPanel()"></div>
+    <div class="location-panel" *ngIf="locationPanelOpen">
+      <div class="panel-header">
+        <div class="panel-title">{{ 'folder.selectCityDistrict' | translate }}</div>
+        <button class="panel-close" (click)="closeLocationPanel()">×</button>
+      </div>
+      <div class="panel-body" *ngIf="!coveredLoading; else coverLoadingTpl">
+        <div class="panel-cities">
+          <div
+            class="panel-city"
+            *ngFor="let c of coveredCities"
+            [class.active]="coveredSelectedCity?.name === c.name"
+            (click)="pickCoveredCity(c)">
+            <div
+              class="panel-city-thumb"
+              [style.backgroundImage]="c.coverImage?.url ? 'url(' + resolveUrl(c.coverImage.url) + ')' : ''">
+            </div>
+            <div class="panel-city-name">{{ c.name }}</div>
+          </div>
+        </div>
+        <div class="panel-districts" *ngIf="coveredSelectedCity">
+          <div
+            class="panel-district"
+            *ngFor="let d of (coveredSelectedCity.districts || [])"
+            (click)="pickCoveredDistrict(d)">
+            {{ d.name }}
+          </div>
+        </div>
+        <div class="panel-empty" *ngIf="coveredSelectedCity && !(coveredSelectedCity.districts?.length)">
+          {{ 'folder.districtNotFound' | translate }}
+        </div>
+      </div>
+      <ng-template #coverLoadingTpl>
+        <div class="panel-loading">{{ 'common.loading' | translate }}</div>
+      </ng-template>
+    </div>
+
+    <div class="transfer-card" *ngIf="activeTab === 'transfer'">
+      <div class="card-grid">
+        <div class="card-box" (click)="openModal('transferFrom')">
+          <div class="label">{{ 'folder.transferFrom' | translate }}</div>
+          <div class="value">{{ transferFromText || ('folder.fromPlaceholder' | translate) }}</div>
+        </div>
+        <div class="card-box" (click)="openModal('transferTo')">
+          <div class="label">{{ 'folder.transferTo' | translate }}</div>
+          <div class="value">{{ transferToText || ('folder.toPlaceholder' | translate) }}</div>
+        </div>
+        <div class="card-box">
+          <div class="label">{{ 'folder.transferDate' | translate }}</div>
+          <input
+            class="value-input"
+            type="date"
+            [value]="transferDate"
+            (input)="transferDate = $any($event.target).value"
+          />
+        </div>
+        <div class="card-box">
+          <div class="label">{{ 'folder.transferTime' | translate }}</div>
+          <input
+            class="value-input"
+            type="time"
+            [value]="transferTime"
+            (input)="transferTime = $any($event.target).value"
+          />
+        </div>
+      </div>
+      <button class="cta" (click)="searchTransfer()">{{ transferSearching ? ('folder.searching' | translate) : ('folder.searchTransfer' | translate) }}</button>
+      <div class="form-error" *ngIf="transferError">{{ transferError }}</div>
+    </div>
+
+    <div class="transfer-card" *ngIf="activeTab === 'car'">
+      <div class="card-grid">
+        <div class="card-box" (click)="openModal('carCity')">
+          <div class="label">{{ 'folder.carCity' | translate }}</div>
+          <div class="value">{{ (carCityText ? (carCityProvinceText ? (carCityProvinceText + ' / ' + carCityText) : carCityText) : ('folder.carSelectCity' | translate)) }}</div>
+        </div>
+        <div class="card-box">
+          <div class="label">{{ 'folder.carDate' | translate }}</div>
+          <input
+            class="value-input"
+            type="date"
+            [value]="carDate"
+            (input)="carDate = $any($event.target).value"
+          />
+        </div>
+        <div class="card-box">
+          <div class="label">{{ 'folder.carTime' | translate }}</div>
+          <input
+            class="value-input"
+            type="time"
+            [value]="carTime"
+            (input)="carTime = $any($event.target).value"
+          />
+        </div>
+        <div class="card-box">
+          <div class="label">{{ 'folder.note' | translate }}</div>
+          <input class="value-input" placeholder="{{ 'folder.optional' | translate }}" />
+        </div>
+      </div>
+      <button class="cta" (click)="searchCar()">{{ 'folder.searchCar' | translate }}</button>
+    </div>
+
+    <div class="circle-row">
+      <div class="circle-item" *ngFor="let it of homeIcons" role="button" tabindex="0" (click)="openHomeLink(it.linkUrl)" (keydown.enter)="openHomeLink(it.linkUrl)" (keydown.space)="openHomeLink(it.linkUrl)">
+        <div class="circle-img" [style.backgroundImage]="it.iconUrl ? 'url(' + resolveUrl(it.iconUrl) + ')' : ''" [class.has-img]="it.iconUrl"></div>
+        <div class="circle-text">{{ t(it.title) }}</div>
+      </div>
+    </div>
+
+    <div class="category-grid">
+      <ng-container *ngIf="categoryCards?.length; else categoryFallback">
+        <div
+          class="category-card"
+          *ngFor="let it of categoryCards"
+          role="button"
+          tabindex="0"
+          (click)="openHomeLink(it.linkUrl)"
+          (keydown.enter)="openHomeLink(it.linkUrl)"
+          (keydown.space)="openHomeLink(it.linkUrl)"
+          [class.large]="it.size === 'large'">
+        <div
+          class="category-bg"
+          [style.backgroundImage]="it.size === 'large' && it.imageUrl ? 'url(' + resolveUrl(it.imageUrl) + ')' : ''"
+          [class.has-img]="it.size === 'large' && it.imageUrl"></div>
+        <div class="category-title">
+          <img
+            *ngIf="it.size !== 'large' && (it.iconUrl || it.imageUrl)"
+            class="category-icon"
+            [src]="resolveUrl(it.iconUrl || it.imageUrl)"
+            alt=""
+          />
+          <span *ngIf="it.size !== 'large'">{{ t(it.title) }}</span>
+        </div>
+        </div>
+      </ng-container>
+      <ng-template #categoryFallback>
+        <div class="category-card large">
+          <div class="category-bg has-img fallback1"></div>
+          <div class="category-title">{{ 'folder.fallback.dailyTours' | translate }}</div>
+        </div>
+        <div class="category-card">
+          <div class="category-bg fallback2"></div>
+          <div class="category-title">{{ 'folder.fallback.cityTour' | translate }}</div>
+        </div>
+        <div class="category-card">
+          <div class="category-bg fallback3"></div>
+          <div class="category-title">{{ 'folder.fallback.restaurant' | translate }}</div>
+        </div>
+        <div class="category-card">
+          <div class="category-bg fallback4"></div>
+          <div class="category-title">{{ 'folder.fallback.shopping' | translate }}</div>
+        </div>
+        <div class="category-card">
+          <div class="category-bg fallback5"></div>
+          <div class="category-title">{{ 'folder.fallback.realEstate' | translate }}</div>
+        </div>
+        <div class="category-card">
+          <div class="category-bg fallback6"></div>
+          <div class="category-title">{{ 'folder.fallback.healthServices' | translate }}</div>
+        </div>
+        <div class="category-card">
+          <div class="category-bg fallback7"></div>
+          <div class="category-title">{{ 'folder.fallback.personalCare' | translate }}</div>
+        </div>
+      </ng-template>
+    </div>
+
+    <div class="section-head">
+      <div class="section-title">{{ 'folder.nearbyActivities' | translate }}</div>
+      <button class="see-all" type="button" (click)="openActivityList()">{{ 'common.seeAll' | translate }}</button>
+    </div>
+    <div class="section-note" *ngIf="nearbyActivitiesLoading">{{ 'common.loading' | translate }}</div>
+    <div class="activity-carousel">
+      <div
+        class="activity-card"
+        *ngFor="let it of nearbyActivities"
+        role="button"
+        tabindex="0"
+        (click)="openActivity(it)"
+        (keydown.enter)="openActivity(it)"
+        (keydown.space)="openActivity(it)">
+        <div class="activity-media">
+          <div
+            class="activity-img"
+            [style.backgroundImage]="it.coverImage?.url ? 'url(' + resolveUrl(it.coverImage.url) + ')' : ''">
+          </div>
+          <div class="activity-badge" *ngIf="it.discountPercent as pct">{{ pct }}% {{ 'folder.discountSuffix' | translate }}</div>
+        </div>
+        <div class="activity-body">
+          <div class="activity-title">{{ textFrom(it, 'title') }}</div>
+          <div class="activity-footer">
+            <div class="activity-price" *ngIf="it.priceFrom">{{ it.priceFrom }} {{ it.currency || '₺' }}</div>
+            <div class="activity-cta" aria-hidden="true">
+              <span class="activity-cta-icon">›</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-note" *ngIf="!nearbyActivitiesLoading && !(nearbyActivities || []).length">{{ 'folder.emptyResult' | translate }}</div>
+
+    <div class="section-gap"></div>
+
+    <div class="section-head">
+      <div class="section-title">{{ 'folder.nearbyBusinesses' | translate }}</div>
+      <button class="see-all" type="button" (click)="openBusinessList()">{{ 'common.seeAll' | translate }}</button>
+    </div>
+    <div class="section-note" *ngIf="nearbyBusinessesLoading">{{ 'common.loading' | translate }}</div>
+    <div class="nearby-list">
+      <div
+        class="nearby-card"
+        *ngFor="let it of nearbyBusinesses"
+        role="button"
+        tabindex="0"
+        (click)="openBusiness(it)"
+        (keydown.enter)="openBusiness(it)"
+        (keydown.space)="openBusiness(it)">
+        <div class="nearby-media">
+          <div
+            class="nearby-img"
+            [style.backgroundImage]="it.coverImage?.url ? 'url(' + resolveUrl(it.coverImage.url) + ')' : ''"
+            [class.has-img]="it.coverImage?.url">
+          </div>
+          <div class="nearby-badge" *ngIf="it.type">{{ textFrom(it, 'type') }}</div>
+          <div class="nearby-bookmark" aria-hidden="true">
+            <ion-icon name="bookmark-outline"></ion-icon>
+          </div>
+        </div>
+        <div class="nearby-body">
+          <div class="nearby-left">
+            <div class="nearby-title">{{ textFrom(it, 'title') }}</div>
+            <div class="nearby-sub">{{ textFrom(it, 'city') }}</div>
+          </div>
+          <div class="nearby-rating" aria-label="rating">
+            <ion-icon name="star"></ion-icon>
+            <span>{{ it.ratingAvg || 0 }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-note" *ngIf="!nearbyBusinessesLoading && !(nearbyBusinesses || []).length">{{ 'folder.emptyResult' | translate }}</div>
+
+
+    <div class="section-title">{{ 'folder.cityTitle' | translate }}</div>
+    <ng-container *ngIf="coveredDestinations?.length; else citiesLoadingTpl">
+      <div class="city-carousel">
+        <div
+          class="city-card"
+          *ngFor="let c of coveredDestinations"
+          role="button"
+          tabindex="0"
+          (click)="pickDestination(c)"
+          (keydown.enter)="pickDestination(c)"
+          (keydown.space)="pickDestination(c)">
+          <div class="city-img" [style.backgroundImage]="c.coverImage?.url ? 'url(' + resolveUrl(c.coverImage.url) + ')' : ''"></div>
+          <div class="city-name">{{ c.name }}</div>
+        </div>
+      </div>
+    </ng-container>
+    <ng-template #citiesLoadingTpl>
+      <div class="city-carousel city-skeleton" *ngIf="coveredLoading; else citiesEmptyTpl">
+        <div class="city-card sk" *ngFor="let _ of [1,2,3]">
+          <div class="city-img"></div>
+          <div class="city-name"> </div>
+        </div>
+      </div>
+      <ng-template #citiesEmptyTpl>
+        <div class="city-empty">{{ 'folder.citiesLoadFail' | translate }}</div>
+      </ng-template>
+    </ng-template>
+
+    <div class="payments">
+      <div class="pay-logo">VISA</div>
+      <div class="pay-logo">mastercard</div>
+      <div class="pay-logo">troy</div>
+      <div class="pay-logo">3D</div>
+      <div class="pay-logo">TÜRSAB</div>
+    </div>
+  </div>
+
+  <ion-modal [isOpen]="modalOpen" (didDismiss)="closeModal()">
+    <ng-template>
+      <div class="modal-wrap">
+        <div class="modal-header">
+          <button class="modal-close" (click)="closeModal()">×</button>
+          <div class="modal-title">{{ modalTitle }}</div>
+        </div>
+        <div class="modal-debug">MODAL_V3</div>
+        <div class="modal-search">
+          <span class="modal-icon">🔍</span>
+          <input
+            class="modal-input"
+            [placeholder]="modalPlaceholder"
+            [value]="searchQuery"
+            (input)="onSearchChange($any($event.target).value)"
+          />
+        </div>
+
+        <div class="modal-section">
+          <div class="section-head">{{ 'folder.modal.searchResults' | translate }}</div>
+          <div class="modal-list">
+            <ng-container *ngIf="modalMode !== 'carCity'; else carCityTpl">
+              <div class="modal-loading" *ngIf="searchLoading && (searchQuery || '').length >= 2">{{ 'common.loading' | translate }}</div>
+              <div class="modal-empty" *ngIf="!searchLoading && !modalResults.length">{{ 'folder.modal.typeToSearch' | translate }}</div>
+              <button
+                class="modal-item"
+                *ngFor="let it of modalResults"
+                (click)="selectPrediction(it)">
+                <div class="item-left">
+                  <div class="item-icon">📍</div>
+                  <div>
+                    <div class="item-title">{{ it.description }}</div>
+                    <div class="item-sub">{{ 'folder.modal.location' | translate }}</div>
+                  </div>
+                </div>
+                <div class="item-right"></div>
+              </button>
+            </ng-container>
+
+            <ng-template #carCityTpl>
+              <div class="car-picker-head" *ngIf="carPickerStage === 'town'">
+                <button class="car-back" (click)="backCarPicker()">←</button>
+                <div class="car-picked">{{ selectedCity?.name }}</div>
+              </div>
+              <div class="modal-loading" *ngIf="citiesLoading">{{ 'common.loading' | translate }}</div>
+              <div class="modal-empty" *ngIf="!citiesLoading && !carPickerList.length">{{ 'folder.modal.noResult' | translate }}</div>
+
+              <button
+                class="modal-item"
+                *ngFor="let it of carPickerList"
+                (click)="carPickerStage === 'city' ? selectCarCityCity(it) : (it.__center ? selectCarCityCenter() : selectCarCityTown(it))">
+                <div class="item-left">
+                  <div class="item-icon">📍</div>
+                  <div>
+                    <div class="item-title">{{ it.name }}</div>
+                    <div class="item-sub" *ngIf="carPickerStage === 'city'">{{ (it.towns?.length || 0) }} {{ 'folder.modal.districtCount' | translate }}</div>
+                  </div>
+                </div>
+                <div class="item-right">{{ carPickerStage === 'city' ? '›' : '' }}</div>
+              </button>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+

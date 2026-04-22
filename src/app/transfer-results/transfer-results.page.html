@@ -1,0 +1,62 @@
+﻿<ion-content [fullscreen]="true">
+  <div class="transfer-results">
+    <div class="header">
+      <button class="back-btn" (click)="goBack()">&larr;</button>
+      <div class="title">{{ 'transferResults.title' | translate }}</div>
+    </div>
+
+    <div class="sticky-meta" *ngIf="meta">
+      <div class="route-line" *ngIf="meta?.from?.name && meta?.to?.name">
+        {{ text(meta.from.name) }} - {{ text(meta.to.name) }}
+      </div>
+      <div class="info-row">
+        <span class="pax">{{ meta.pax || 1 }} {{ 'transferResults.pax' | translate }}</span>
+        <span class="sep" *ngIf="meta.distanceKm">|</span>
+        <span class="km" *ngIf="meta.distanceKm">{{ meta.distanceKm }} km</span>
+      </div>
+    </div>
+
+    <div class="status" *ngIf="loading">{{ 'common.loading' | translate }}</div>
+    <div class="status error" *ngIf="!loading && error">{{ error }}</div>
+
+    <div class="transfer-list" *ngIf="!loading">
+      <div class="transfer-card" *ngFor="let opt of options">
+        <div class="card-title">{{ text(opt.name) }}</div>
+        <img class="vehicle-img" [src]="resolveUrl(opt.imageUrl)" alt="" />
+
+        <div class="specs-row">
+          <span class="spec-item">{{ 'transferResults.maxLuggage' | translate }} {{ opt.includedLuggage || '-' }} {{ 'transferResults.luggage' | translate }}</span>
+          <span class="spec-item">{{ 'transferResults.maxPeople' | translate }} {{ opt.capacity || '-' }} {{ 'transferResults.person' | translate }}</span>
+          <span class="spec-item">{{ 'transferResults.privateDriver' | translate }}</span>
+        </div>
+
+        <div class="services">
+          <div class="services-title">{{ 'transferResults.freeServices' | translate }}</div>
+          <div class="service-item">{{ 'transferResults.services.privateVehicle' | translate }}</div>
+          <div class="service-item">{{ 'transferResults.services.support' | translate }}</div>
+          <div class="service-item">{{ 'transferResults.services.freeCancel' | translate }}</div>
+        </div>
+
+        <div class="price-row">
+          <div class="price">{{ formatPrice(opt.total, opt.currency) }}</div>
+          <button class="select-btn" (click)="goBooking(opt)">{{ 'transferResults.selectNow' | translate }} &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-title">{{ 'transferResults.policy.title' | translate }}</div>
+        <div class="info-text">{{ 'transferResults.policy.text' | translate }}</div>
+      </div>
+      <div class="info-card">
+        <div class="info-title">{{ 'transferResults.reliable.title' | translate }}</div>
+        <div class="info-text">{{ 'transferResults.reliable.text' | translate }}</div>
+      </div>
+      <div class="info-card">
+        <div class="info-title">{{ 'transferResults.priceInfo.title' | translate }}</div>
+        <div class="info-text">{{ 'transferResults.priceInfo.text' | translate }}</div>
+      </div>
+    </div>
+  </div>
+</ion-content>

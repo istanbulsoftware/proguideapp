@@ -1,0 +1,22 @@
+﻿<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button text="" mode="md"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ 'account.pointsPage.title' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="points">
+  <div class="card">
+    <div class="label">{{ 'account.pointsPage.myPoints' | translate }}</div>
+    <div class="value" *ngIf="!loading">{{ me?.points ?? 0 }}</div>
+    <div class="hint" *ngIf="loading">{{ 'common.loading' | translate }}</div>
+  </div>
+
+  <div class="card">
+    <div class="label">{{ 'account.pointsPage.myCode' | translate }}</div>
+    <div class="code">{{ me?.referralCode || '-' }}</div>
+    <button class="btn" type="button" (click)="openReferral()">{{ 'account.pointsPage.openReferral' | translate }}</button>
+  </div>
+</ion-content>

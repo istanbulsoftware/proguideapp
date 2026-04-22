@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "424714962477",
+    "project_id": "proguide-835a4",
+    "storage_bucket": "proguide-835a4.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:424714962477:android:a87087b549a65993eb5aa4",
+        "android_client_info": {
+          "package_name": "com.proguideturkey.net"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyApkIibNrwQUqkPKmrRZu7Z2In2SYLGdTI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

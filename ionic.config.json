@@ -1,0 +1,7 @@
+{
+  "name": "pgapp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

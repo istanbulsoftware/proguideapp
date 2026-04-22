@@ -1,0 +1,50 @@
+.points {
+  --background: #f6f8fb;
+}
+
+.card {
+  margin: 14px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #667085;
+}
+
+.value {
+  margin-top: 4px;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.code {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.hint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #667085;
+}
+
+.btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: var(--app-brand-gradient);
+  color: #fff;
+  font-weight: 700;
+  padding: 11px 12px;
+  margin-top: 12px;
+  box-shadow: 0 12px 24px var(--app-brand-shadow);
+}

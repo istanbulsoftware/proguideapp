@@ -1,0 +1,383 @@
+﻿{
+    "common":  {
+                   "loading":  "Yukleniyor...",
+                   "refresh":  "Yenile",
+                   "seeAll":  "Tumunu gor",
+                   "none":  "-",
+                   "code":  "Kod",
+                   "status":  "Durum",
+                   "date":  "Tarih",
+                   "time":  "Saat",
+                   "person":  "Kisi",
+                   "createdAt":  "Olusturulma",
+                   "title":  "Baslik",
+                   "city":  "Sehir",
+                   "slug":  "Slug",
+                   "from":  "Nereden",
+                   "to":  "Nereye",
+                   "ok":  "Tamam",
+                   "error":  "Hata"
+               },
+    "tabs":  {
+                 "home":  "Ana Sayfa",
+                 "favorites":  "Favoriler",
+                 "support":  "Destek",
+                 "reservations":  "Rezervasyonlar",
+                 "account":  "Hesabim"
+             },
+    "auth":  {
+                 "login":  {
+                               "title":  "Giris Yap",
+                               "subtitle":  "Hesabina giris yap",
+                               "button":  "Giris Yap",
+                               "loading":  "Giris yapiliyor...",
+                               "toRegister":  "Kayit Ol",
+                               "failed":  "Giris basarisiz.",
+                               "heroTitle":  "Hos Geldiniz",
+                               "heroSubtitle":  "Seni tekrar gormek guzel",
+                               "forgotPassword":  "Sifremi unuttum",
+                               "signIn":  "Giris Yap",
+                               "toRegisterLong":  "Yeni hesap olustur",
+                               "continueAsGuest":  "Misafir Olarak Devam Et"
+                           },
+                 "register":  {
+                                  "title":  "Kayit Ol",
+                                  "subtitle":  "Yeni hesap olustur",
+                                  "button":  "Kayit Ol",
+                                  "loading":  "Kaydediliyor...",
+                                  "toLogin":  "Giris Yap",
+                                  "passwordShort":  "Sifre en az 6 karakter olmali.",
+                                  "failed":  "Kayit basarisiz.",
+                                  "heroTitle":  "Kayit Ol",
+                                  "heroSubtitle":  "Hemen hesap olustur",
+                                  "signUp":  "Kaydol",
+                                  "toLoginLong":  "Zaten hesabim var"
+                              },
+                 "email":  "E-posta",
+                 "password":  "Sifre",
+                 "emailPlaceholder":  "mail@ornek.com",
+                 "passwordPlaceholder":  "En az 6 karakter",
+                 "missingInfoTitle":  "Eksik bilgi",
+                 "missingInfoText":  "E-posta ve sifre girin.",
+                 "errorTitle":  "Hata",
+                 "firstName":  "Ad",
+                 "lastName":  "Soyad",
+                 "forgot":  {
+                                "failed":  "Sifre yenileme basarisiz.",
+                                "sendCodeFailed":  "Kod gonderilemedi.",
+                                "loading":  "Guncelleniyor...",
+                                "codeSentTitle":  "Kod Gonderildi",
+                                "newPassword":  "Yeni Sifre",
+                                "confirmPassword":  "Yeni Sifre (Tekrar)",
+                                "submit":  "Sifreyi Yenile",
+                                "backToLogin":  "Giris ekranina don",
+                                "sendingCode":  "Kod Gonderiliyor...",
+                                "successText":  "Yeni sifrenizle giris yapabilirsiniz.",
+                                "fillAllFields":  "Lutfen tum alanlari doldurun.",
+                                "sendCode":  "Kodu Gonder",
+                                "codeSentText":  "E-posta adresinize sifre yenileme kodu gonderildi.",
+                                "code":  "Dogrulama Kodu",
+                                "heroTitle":  "Sifremi Unuttum",
+                                "heroSubtitle":  "E-posta adresine kod gonder ve sifreni yenile",
+                                "successTitle":  "Sifre Guncellendi",
+                                "passwordMismatch":  "Sifreler eslesmiyor.",
+                                "emailRequired":  "Lutfen e-posta adresinizi girin."
+                            },
+                 "loginRequiredTitle":  "Giris Gerekli",
+                 "loginRequiredText":  "Bu sayfayi gormek icin giris yapmalisiniz."
+             },
+    "referral":  {
+                     "title":  "Referans",
+                     "myCode":  "Referans kodun",
+                     "points":  "Puan",
+                     "enterCodeTitle":  "Referans kodu gir",
+                     "enterCodeText":  "Bir kod girersen, kodun sahibi +10 puan kazanir.",
+                     "code":  "Kod",
+                     "codePlaceholder":  "Orn: PGABC123",
+                     "apply":  "Kodu Uygula",
+                     "skip":  "Atla",
+                     "appliedTitle":  "Uygulandi",
+                     "appliedText":  "Referans kodu kaydedildi.",
+                     "applyFail":  "Kod uygulanamadi."
+                 },
+    "favorites":  {
+                      "title":  "Favorilerim",
+                      "activities":  "Aktiviteler",
+                      "businesses":  "Isletmeler",
+                      "emptyActivities":  "Favori aktivite yok.",
+                      "emptyBusinesses":  "Favori isletme yok.",
+                      "loadFail":  "Favoriler yuklenemedi."
+                  },
+    "content":  {
+                    "defaultTitle":  "Icerik",
+                    "notFound":  "Icerik bulunamadi.",
+                    "loadFail":  "Icerik yuklenemedi."
+                },
+    "reservations":  {
+                         "title":  "Randevularim",
+                         "upcoming":  "Gelecek",
+                         "past":  "Gecmis",
+                         "emptyUpcoming":  "Gelecek randevu bulunamadi.",
+                         "emptyPast":  "Gecmis randevu bulunamadi.",
+                         "loadFail":  "Randevular yuklenemedi.",
+                         "detailTitle":  "Randevu Detayi",
+                         "detailMissing":  "Randevu bilgisi eksik.",
+                         "detailLoadFail":  "Randevu detayi yuklenemedi.",
+                         "type":  {
+                                      "activity":  "Aktivite",
+                                      "transfer":  "Transfer",
+                                      "business":  "Isletme",
+                                      "tour":  "Tur",
+                                      "car":  "Arac Kiralama",
+                                      "default":  "Randevu"
+                                  },
+                         "status":  {
+                                        "approved":  "Onaylandi",
+                                        "pending":  "Beklemede",
+                                        "canceled":  "Iptal",
+                                        "completed":  "Tamamlandi"
+                                    },
+                         "sections":  {
+                                          "activity":  "Aktivite",
+                                          "business":  "Isletme",
+                                          "transfer":  "Transfer",
+                                          "tour":  "Tur",
+                                          "car":  "Arac Kiralama"
+                                      },
+                         "district":  "Ilce",
+                         "endDate":  "Bitis Tarihi",
+                         "days":  "Gun"
+                     },
+    "booking":  {
+                    "hotelAddress":  "Otel Adresi",
+                    "hotelAddressPlaceholder":  "Otel / adres",
+                    "fullName":  "Ad Soyad",
+                    "fullNamePlaceholder":  "Ad Soyad",
+                    "email":  "E-posta",
+                    "emailPlaceholder":  "ornek@mail.com",
+                    "phone":  "Telefon",
+                    "phonePlaceholder":  "+90 5xx xxx xx xx",
+                    "guestCount":  "Kisi Sayisi",
+                    "moreInformation":  "Ek Bilgi",
+                    "moreInformationPlaceholder":  "Ek bilgi...",
+                    "total":  "Toplam",
+                    "sending":  "Gonderiliyor...",
+                    "completeReservation":  "Rezervasyonu Tamamla",
+                    "optional":  "Opsiyonel"
+                },
+    "transferBooking":  {
+                            "brandSub":  "Your friend in town",
+                            "customerSatisfaction":  "Musteri Memnuniyeti",
+                            "selectedDate":  "Secilen Tarih",
+                            "arrivalTime":  "Varis Saati",
+                            "meetGreet":  "Meet & Greet",
+                            "pnr":  "PNR No"
+                        },
+    "carBooking":  {
+                       "title":  "Arac Rezervasyonu",
+                       "carFallback":  "Arac",
+                       "perDay":  "gun",
+                       "startDate":  "Baslangic",
+                       "endDate":  "Bitis",
+                       "pickupTime":  "Alis Saati",
+                       "pickupDropoff":  "Teslim Alma / Teslim Etme",
+                       "note":  "Not",
+                       "day":  "gun",
+                       "pickup":  "Teslim Alma",
+                       "dropoff":  "Teslim Etme"
+                     },
+    "folder":  {
+                   "changeLocation":  "Konumu degistir",
+                   "tabTransfer":  "Transfer",
+                   "tabCar":  "Arac",
+                   "selectCityDistrict":  "Sehir / Ilce Sec",
+                   "districtNotFound":  "Ilce bulunamadi",
+                   "transferFrom":  "Kalkis Noktasi",
+                   "transferTo":  "Varis Noktasi",
+                   "transferDate":  "Kalkis Tarihi",
+                   "transferTime":  "Kalkis Saati",
+                   "pax":  "Kisi Sayisi",
+                   "fromPlaceholder":  "Nereden",
+                   "toPlaceholder":  "Nereye",
+                   "searching":  "Araniyor...",
+                   "searchTransfer":  "Transfer bul ›",
+                   "carCity":  "Sehir",
+                   "carSelectCity":  "Sehir secin",
+                   "carDate":  "Alis Tarihi",
+                   "carTime":  "Alis Saati",
+                   "note":  "Not",
+                   "optional":  "Opsiyonel",
+                   "searchCar":  "Arac bul ›",
+                   "nearbyActivities":  "Yakin Aktiviteler",
+                   "nearbyBusinesses":  "Yakin Isletmeler",
+                   "discountSuffix":  "Indirim",
+                   "emptyResult":  "Sonuc yok.",
+                   "cityTitle":  "Sehir",
+                   "citiesLoadFail":  "Sehirler yuklenemedi.",
+                   "modal":  {
+                                 "searchResults":  "Arama Sonuclari",
+                                 "typeToSearch":  "Arama yapmak icin yazin.",
+                                 "location":  "Konum",
+                                 "noResult":  "Sonuc bulunamadi.",
+                                 "districtCount":  "ilce",
+                                 "selectFromTitle":  "Kalkis Konumunu Secin",
+                                 "selectFromPlaceholder":  "Nereden: Konum yazin",
+                                 "selectToTitle":  "Varis Konumunu Secin",
+                                 "selectToPlaceholder":  "Nereye: Konum yazin",
+                                 "selectCityTitle":  "Sehir Secin",
+                                 "selectCityPlaceholder":  "Sehir veya ilce yazin"
+                             },
+                   "errors":  {
+                                  "selectPoints":  "Lutfen kalkis ve varis konumlarini secin.",
+                                  "coordinatesMissing":  "Konum koordinatlari alinamadi. Lutfen farkli bir secim yapin."
+                              },
+                   "fallback":  {
+                                    "dailyTours":  "Gunluk Turlar",
+                                    "cityTour":  "Sehir Turu",
+                                    "restaurant":  "Restoran",
+                                    "shopping":  "Alisveris",
+                                    "realEstate":  "Emlak",
+                                    "healthServices":  "Saglik Hizmetleri",
+                                    "personalCare":  "Kisisel Bakim"
+                                }
+               },
+    "carSearch":  {
+                      "title":  "Arac Kiralama",
+                      "spec":  {
+                                   "fuel":  "Yakit",
+                                   "transmission":  "Vites",
+                                   "age":  "Yas",
+                                   "kmDay":  "Km/Gun",
+                                   "deposit":  "Depozito"
+                               },
+                      "rented":  "kez kiralandi.",
+                      "freeCancel":  "Ucretsiz iptal",
+                      "dailyPrice":  "Gunluk fiyat",
+                      "detail":  "Detay",
+                      "rentNow":  "Hemen Kirala",
+                      "loadMore":  "Daha fazla"
+                  },
+    "transferResults":  {
+                            "title":  "Transfer",
+                            "pax":  "kisi",
+                            "maxLuggage":  "Max",
+                            "luggage":  "Bagaj",
+                            "maxPeople":  "Max",
+                            "person":  "Kisi",
+                            "privateDriver":  "Ozel Sofor",
+                            "freeServices":  "Ucretsiz Hizmetler",
+                            "services":  {
+                                             "privateVehicle":  "Size Ozel Arac",
+                                             "support":  "7/24 Uzman Destegi",
+                                             "freeCancel":  "Ucretsiz iptal, Degisiklik"
+                                         },
+                            "selectNow":  "Hemen Sec",
+                            "policy":  {
+                                           "title":  "Esnek rezervasyon politikasi",
+                                           "text":  "Alis saatinden 24 saat onceye kadar ucretsiz iptal."
+                                       },
+                            "reliable":  {
+                                             "title":  "Denenmis ve guvenilir",
+                                             "text":  "Profesyonel soforler ve 7/24 destek."
+                                         },
+                            "priceInfo":  {
+                                              "title":  "Net fiyat",
+                                              "text":  "Fiyatiniz onceden onaylanir, ekstra maliyet yoktur."
+                                          },
+                            "errors":  {
+                                           "noPoints":  "Transfer noktasi secilmedi.",
+                                           "loadFailed":  "Sonuclar getirilemedi."
+                                       }
+                        },
+    "support":  {
+                    "title":  "Destek Sistemim",
+                    "createTitle":  "Yeni Destek Olustur",
+                    "subject":  "Konu",
+                    "message":  "Mesaj",
+                    "subjectPlaceholder":  "Orn: Rezervasyon sorunu",
+                    "messagePlaceholder":  "Detayi yazin",
+                    "createButton":  "Destek Talebi Olustur",
+                    "sending":  "Gonderiliyor...",
+                    "myTickets":  "Desteklerim",
+                    "filter":  {
+                                   "open":  "Cevaplanmadi",
+                                   "answered":  "Cevaplandi"
+                               },
+                    "status":  {
+                                   "answered":  "Cevaplandi",
+                                   "waiting":  "Cevap Bekliyor"
+                               },
+                    "newAnswer":  "Yeni cevap",
+                    "answeredAt":  "Cevaplanma",
+                    "empty":  "Bu durumda destek kaydi yok.",
+                    "validation":  {
+                                       "subjectMin":  "Konu en az 3 karakter olmali.",
+                                       "messageMin":  "Mesaj en az 5 karakter olmali.",
+                                       "createFail":  "Destek kaydi olusturulamadi.",
+                                       "emptyMessage":  "Mesaj yazin.",
+                                       "sendFail":  "Mesaj gonderilemedi."
+                                   },
+                    "detail":  {
+                                   "title":  "Destek Detayi",
+                                   "requestDate":  "Talep Tarihi",
+                                   "answerDate":  "Cevaplanma Tarihi",
+                                   "replyPlaceholder":  "Bu destek kaydina yeni mesaj yazin",
+                                   "send":  "Mesaj Gonder",
+                                   "notFound":  "Destek kaydi bulunamadi.",
+                                   "team":  "Destek Ekibi",
+                                   "you":  "Siz"
+                               }
+                },
+    "account":  {
+                    "title":  "Profil",
+                    "language":  "Dil",
+                    "defaultUser":  "Kullanici",
+                    "edit":  {
+                                 "title":  "Kisisel Bilgileri Duzenle",
+                                 "email":  "E-posta",
+                                 "fullName":  "Ad Soyad",
+                                 "phone":  "Telefon",
+                                 "save":  "Kaydet",
+                                 "saving":  "Kaydediliyor...",
+                                 "saved":  "Bilgileriniz guncellendi.",
+                                 "saveFail":  "Bilgiler guncellenemedi."
+                             },
+                    "password":  {
+                                     "title":  "Sifre Degistir",
+                                     "current":  "Mevcut Sifre",
+                                     "new":  "Yeni Sifre",
+                                     "confirm":  "Yeni Sifre (Tekrar)",
+                                     "update":  "Sifreyi Guncelle",
+                                     "updating":  "Guncelleniyor...",
+                                     "required":  "Lutfen tum alanlari doldurun.",
+                                     "mismatch":  "Yeni sifre alanlari eslesmiyor.",
+                                     "tooShort":  "Yeni sifre en az 6 karakter olmali.",
+                                     "updated":  "Sifreniz guncellendi.",
+                                     "updateFail":  "Sifre guncellenemedi."
+                                 },
+                    "pointsPage":  {
+                                       "title":  "Puan Islemleri",
+                                       "myPoints":  "Mevcut Puanim",
+                                       "myCode":  "Referans Kodum",
+                                       "openReferral":  "Referans Kodumu Gor"
+                                   },
+                    "sections":  {
+                                     "info":  "Hesap Bilgileri",
+                                     "app":  "Uygulama",
+                                     "corporate":  "Kurumsal",
+                                     "legal":  "Yasal"
+                                 },
+                    "actions":  {
+                                    "editProfile":  "Kisisel Bilgileri Duzenle",
+                                    "changePassword":  "Sifre Degistir",
+                                    "favorites":  "Favorilerim",
+                                    "points":  "Kazancimi Gor",
+                                    "support":  "Destek",
+                                    "logout":  "Cikis Yap"
+                                },
+                    "empty":  {
+                                  "corporate":  "Kurumsal icerik bulunamadi.",
+                                  "contracts":  "Sozlesme metni bulunamadi."
+                              }
+                }
+}

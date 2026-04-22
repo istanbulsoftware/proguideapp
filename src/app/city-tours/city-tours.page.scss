@@ -1,0 +1,179 @@
+:host {
+  --pink: #ff2d86;
+  --orange: #ff6a1a;
+  --ink: #101828;
+}
+
+.ct-page {
+  --background: #fff;
+  color: var(--ink);
+  --padding-bottom: 96px;
+}
+
+.pad {
+  padding: 16px;
+}
+
+.top {
+  padding: 14px 14px 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.loc-title {
+  font-weight: 1000;
+  font-size: 18px;
+}
+.loc-sub {
+  font-size: 12px;
+  color: #667085;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.refresh {
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  background: #fff;
+  border-radius: 12px;
+  height: 38px;
+  padding: 0 12px;
+  font-weight: 900;
+}
+
+.empty {
+  padding: 14px;
+  margin: 10px 14px 0;
+  border-radius: 14px;
+  border: 1px dashed rgba(16, 24, 40, 0.18);
+  color: #667085;
+  font-weight: 800;
+}
+
+.list {
+  padding: 12px 14px 18px;
+  display: grid;
+  gap: 12px;
+}
+.card {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 16px;
+  border: 1px solid rgba(16, 24, 40, 0.08);
+  padding: 0;
+  background: #fff;
+  box-shadow: 0 14px 28px rgba(16, 24, 40, 0.06);
+  overflow: hidden;
+}
+.card.selected {
+  border-color: rgba(255, 106, 26, 0.5);
+  box-shadow: 0 18px 34px rgba(255, 106, 26, 0.12);
+}
+.img {
+  height: 160px;
+  background: linear-gradient(135deg, rgba(255, 45, 134, 0.18), rgba(255, 106, 26, 0.18));
+  background-size: cover;
+  background-position: center;
+}
+.img.has {
+  background-color: #f2f4f7;
+}
+.body {
+  padding: 12px 12px 14px;
+}
+.title {
+  font-weight: 1000;
+  font-size: 15px;
+}
+.meta {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.meta-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.dur {
+  font-size: 12px;
+  font-weight: 900;
+  color: #344054;
+}
+.chip {
+  font-size: 11px;
+  font-weight: 900;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pink), var(--orange));
+}
+.select-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  background: #FACD00;
+  border-radius: 999px;
+  height: 42px;
+  padding: 0 14px;
+  font-weight: 1000;
+  color: #111;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.select-btn ion-icon {
+  font-size: 20px;
+  color: #111;
+}
+.card.selected .select-btn {
+  border-color: rgba(255, 106, 26, 0.45);
+  background: rgba(255, 106, 26, 0.06);
+}
+.desc {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #667085;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.sticky-cta {
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(16, 24, 40, 0.08);
+}
+.cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sum-top {
+  font-weight: 1000;
+  font-size: 12px;
+}
+.sum-sub {
+  font-size: 11px;
+  color: #667085;
+  font-weight: 800;
+  margin-top: 2px;
+}
+.cta {
+  border: 0;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 1000;
+  letter-spacing: 0.3px;
+  background: linear-gradient(90deg, var(--pink), var(--orange));
+  box-shadow: 0 18px 35px rgba(255, 45, 134, 0.18);
+}
+.cta:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}

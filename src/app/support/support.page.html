@@ -1,0 +1,64 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>{{ 'support.title' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-select
+        [value]="currentLang()"
+        interface="popover"
+        class="lang-select"
+        (ionChange)="changeLang($event)">
+        <ion-select-option value="tr">TR</ion-select-option>
+        <ion-select-option value="en">EN</ion-select-option>
+        <ion-select-option value="de">DE</ion-select-option>
+      </ion-select>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="support">
+  <div class="card create-card">
+    <div class="card-title">{{ 'support.createTitle' | translate }}</div>
+    <label class="field">
+      <div class="label">{{ 'support.subject' | translate }}</div>
+      <input class="input" [(ngModel)]="form.subject" [placeholder]="'support.subjectPlaceholder' | translate" />
+    </label>
+    <label class="field">
+      <div class="label">{{ 'support.message' | translate }}</div>
+      <textarea class="input textarea" [(ngModel)]="form.message" [placeholder]="'support.messagePlaceholder' | translate"></textarea>
+    </label>
+    <button class="btn" type="button" (click)="create()" [disabled]="creating">
+      {{ creating ? ('support.sending' | translate) : ('support.createButton' | translate) }}
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">{{ 'support.myTickets' | translate }}</div>
+    <ion-segment [value]="segment" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="open">
+        <ion-label>{{ 'support.filter.open' | translate }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="answered">
+        <ion-label>{{ 'support.filter.answered' | translate }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <div class="hint" *ngIf="loading">{{ 'common.loading' | translate }}</div>
+
+    <button class="ticket ticket-btn" type="button" *ngFor="let item of items" (click)="openDetail(item)">
+      <div class="ticket-head">
+        <div class="subject">{{ item?.subject || '-' }}</div>
+        <div class="head-right">
+          <div class="new-answer" *ngIf="item?.hasUnreadAnswer">{{ 'support.newAnswer' | translate }}</div>
+          <div class="status" [class.answered]="item?.status === 'answered'">{{ statusText(item) }}</div>
+        </div>
+      </div>
+      <div class="meta">{{ formatDate(item?.createdAt) }}</div>
+      <div class="meta" *ngIf="item?.answeredAt">{{ 'support.answeredAt' | translate }}: {{ formatDate(item?.answeredAt) }}</div>
+      <div class="body">{{ item?.latestMessageText || item?.message || '' }}</div>
+    </button>
+
+    <div class="empty" *ngIf="!loading && !items.length">
+      {{ 'support.empty' | translate }}
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,145 @@
+﻿<ion-header>
+  <ion-toolbar class="rb-toolbar rb-toolbar--overlay">
+    <ion-buttons slot="start">
+      <ion-back-button text="" mode="md" color="dark"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ titleText() }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="rb-page" [fullscreen]="true">
+  <div class="pad" *ngIf="loading">Yukleniyor...</div>
+  <div class="pad" *ngIf="!loading && error">{{ error }}</div>
+
+  <ng-container *ngIf="!loading && !error">
+    <div class="hero">
+      <img class="hero-img" [src]="heroImage()" alt="" />
+      <div class="brand">
+        <div class="brand-mark">PROGUIDE</div>
+        <div class="brand-sub">Your Friend in Town</div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-title">{{ (type === 'tour' ? ui('yourTour') : (text(target?.title) || ui('reservationDefault'))) }}</div>
+      <div class="sheet-sub">
+        <ng-container *ngIf="type !== 'tour'; else tourLocTpl">
+          {{ text(target?.city) || '' }} {{ text(target?.town) ? ('/ ' + text(target?.town)) : '' }}
+        </ng-container>
+        <ng-template #tourLocTpl>
+          {{ text(target?.city) || '' }} {{ text(target?.town) ? ('/ ' + text(target?.town)) : '' }} • Kod: {{ target?.code || slug }}
+        </ng-template>
+      </div>
+
+      <div class="form">
+        <div class="field">
+          <div class="label">
+            <ion-icon name="location-outline"></ion-icon>
+            <span>{{ ui('address') }}</span>
+          </div>
+          <input
+            class="input"
+            type="text"
+            [ngModel]="address"
+            (ngModelChange)="onAddressInput($event)"
+            (focus)="onAddressFocus()"
+            (blur)="onAddressBlur()"
+            placeholder="Otel / adres"
+            autocomplete="off" />
+          <div class="suggestions" *ngIf="showAddressSuggestions">
+            <button
+              class="suggestion-item"
+              type="button"
+              *ngFor="let s of addressSuggestions"
+              (mousedown)="pickAddressSuggestion($event, s)">
+              {{ s.description }}
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label">
+            <ion-icon name="person-outline"></ion-icon>
+            <span>{{ ui('fullName') }}</span>
+          </div>
+          <input class="input" type="text" [(ngModel)]="fullName" placeholder="Ad Soyad" />
+        </div>
+
+        <div class="field">
+          <div class="label">
+            <ion-icon name="mail-outline"></ion-icon>
+            <span>{{ ui('email') }}</span>
+          </div>
+          <input class="input" type="email" [(ngModel)]="email" placeholder="mail@ornek.com" />
+        </div>
+
+        <div class="field">
+          <div class="label">
+            <ion-icon name="call-outline"></ion-icon>
+            <span>{{ ui('phone') }}</span>
+          </div>
+          <input class="input" type="tel" [(ngModel)]="phone" placeholder="+90 5xx xxx xx xx" />
+          <div class="hint">Ex: +46 10 123 12 34</div>
+        </div>
+
+        <div class="field">
+          <div class="label">
+            <ion-icon name="home-outline"></ion-icon>
+            <span>{{ ui('roomNumber') }}</span>
+          </div>
+          <input class="input" type="text" [(ngModel)]="roomNumber" placeholder="3016" />
+        </div>
+
+        <div class="field">
+          <div class="label">
+            <ion-icon name="create-outline"></ion-icon>
+            <span>{{ ui('moreInfo') }}</span>
+          </div>
+          <textarea class="input textarea" rows="3" [(ngModel)]="moreInfo" [placeholder]="ui('moreInfoPlaceholder')"></textarea>
+        </div>
+
+        <div class="grid2" [class.grid2--single]="!showTimeField()">
+          <div class="field">
+            <div class="label">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>{{ ui('selectDate') }}</span>
+            </div>
+            <input class="input" type="date" [(ngModel)]="date" />
+          </div>
+
+          <div class="field" *ngIf="showTimeField()">
+            <div class="label">
+              <ion-icon name="time-outline"></ion-icon>
+              <span>{{ ui('selectTime') }}</span>
+            </div>
+            <input class="input" type="time" [(ngModel)]="time" />
+          </div>
+        </div>
+
+        <div class="field pax">
+          <div class="label">
+            <ion-icon name="people-outline"></ion-icon>
+            <span>{{ ui('pax') }}</span>
+          </div>
+
+          <div class="pax-box">
+            <button class="pax-btn" type="button" (click)="decPax()">-</button>
+            <div class="pax-num">{{ pax }}</div>
+            <button class="pax-btn" type="button" (click)="incPax()">+</button>
+          </div>
+        </div>
+
+        <div class="important">
+          <div class="important-title">{{ ui('important') }}</div>
+          <div class="important-text" [innerHTML]="importantText()"></div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</ion-content>
+
+<ion-footer class="sticky-cta" *ngIf="!loading && !error">
+  <button class="submit" type="button" [disabled]="!canSubmit()" (click)="submit()">
+    {{ saving ? ui('sending') : ui('submit') }}
+  </button>
+</ion-footer>

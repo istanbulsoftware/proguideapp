@@ -1,0 +1,63 @@
+<ion-content [fullscreen]="true">
+  <div class="detail">
+    <div class="header">
+      <button class="back-btn" (click)="goBack()">←</button>
+      <div>
+        <div class="title">{{ 'reservations.detailTitle' | translate }}</div>
+        <div class="subtitle">{{ typeLabel(type) }}</div>
+      </div>
+    </div>
+
+    <div class="hint" *ngIf="loading">{{ 'common.loading' | translate }}</div>
+    <div class="error" *ngIf="!loading && error">{{ error }}</div>
+
+    <div class="card" *ngIf="!loading && !error && item">
+      <div class="row"><span>{{ 'common.code' | translate }}</span><strong>{{ code }}</strong></div>
+      <div class="row"><span>{{ 'common.status' | translate }}</span><strong>{{ item?.status || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'common.date' | translate }}</span><strong>{{ item?.date || item?.startDate || ('common.none' | translate) }}</strong></div>
+      <div class="row" *ngIf="item?.endDate"><span>{{ 'reservations.endDate' | translate }}</span><strong>{{ item?.endDate }}</strong></div>
+      <div class="row"><span>{{ 'common.time' | translate }}</span><strong>{{ item?.time || item?.arrivalTime || item?.pickupTime || ('common.none' | translate) }}</strong></div>
+      <div class="row" *ngIf="item?.pax"><span>{{ 'common.person' | translate }}</span><strong>{{ item?.pax }}</strong></div>
+      <div class="row" *ngIf="item?.days"><span>{{ 'reservations.days' | translate }}</span><strong>{{ item?.days }}</strong></div>
+      <div class="row"><span>{{ 'common.createdAt' | translate }}</span><strong>{{ item?.createdAt | date:'yyyy-MM-dd HH:mm' }}</strong></div>
+    </div>
+
+    <div class="card" *ngIf="!loading && !error && item?.activitySnapshot">
+      <div class="section-title">{{ 'reservations.sections.activity' | translate }}</div>
+      <div class="row"><span>{{ 'common.title' | translate }}</span><strong>{{ item?.activitySnapshot?.title || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'common.city' | translate }}</span><strong>{{ item?.activitySnapshot?.city || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'common.slug' | translate }}</span><strong>{{ item?.activitySnapshot?.slug || ('common.none' | translate) }}</strong></div>
+    </div>
+
+    <div class="card" *ngIf="!loading && !error && item?.businessSnapshot">
+      <div class="section-title">{{ 'reservations.sections.business' | translate }}</div>
+      <div class="row"><span>{{ 'common.title' | translate }}</span><strong>{{ item?.businessSnapshot?.title || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'common.city' | translate }}</span><strong>{{ item?.businessSnapshot?.city || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'common.slug' | translate }}</span><strong>{{ item?.businessSnapshot?.slug || ('common.none' | translate) }}</strong></div>
+    </div>
+
+    <div class="card" *ngIf="!loading && !error && item?.pointsSnapshot">
+      <div class="section-title">{{ 'reservations.sections.transfer' | translate }}</div>
+      <div class="row"><span>{{ 'common.from' | translate }}</span><strong>{{ item?.pointsSnapshot?.fromName || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'common.to' | translate }}</span><strong>{{ item?.pointsSnapshot?.toName || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'common.city' | translate }}</span><strong>{{ item?.pointsSnapshot?.toCity || item?.pointsSnapshot?.fromCity || ('common.none' | translate) }}</strong></div>
+    </div>
+
+    <div class="card" *ngIf="!loading && !error && item?.tourSnapshot">
+      <div class="section-title">{{ 'reservations.sections.tour' | translate }}</div>
+      <div class="row"><span>{{ 'common.city' | translate }}</span><strong>{{ item?.tourSnapshot?.city || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'reservations.district' | translate }}</span><strong>{{ item?.tourSnapshot?.town || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'common.code' | translate }}</span><strong>{{ item?.tourSnapshot?.code || ('common.none' | translate) }}</strong></div>
+    </div>
+
+    <div class="card" *ngIf="!loading && !error && item?.carSnapshot">
+      <div class="section-title">{{ 'reservations.sections.car' | translate }}</div>
+      <div class="row"><span>{{ 'common.title' | translate }}</span><strong>{{ item?.carSnapshot?.title || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'common.city' | translate }}</span><strong>{{ item?.carSnapshot?.city || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'common.slug' | translate }}</span><strong>{{ item?.carSnapshot?.slug || ('common.none' | translate) }}</strong></div>
+      <div class="row"><span>{{ 'booking.total' | translate }}</span><strong>{{ item?.totalPrice || ('common.none' | translate) }} {{ item?.carSnapshot?.currency || '' }}</strong></div>
+      <div class="row" *ngIf="item?.pickupLocation"><span>{{ 'carBooking.pickup' | translate }}</span><strong>{{ item?.pickupLocation }}</strong></div>
+      <div class="row" *ngIf="item?.dropoffLocation"><span>{{ 'carBooking.dropoff' | translate }}</span><strong>{{ item?.dropoffLocation }}</strong></div>
+    </div>
+  </div>
+</ion-content>
