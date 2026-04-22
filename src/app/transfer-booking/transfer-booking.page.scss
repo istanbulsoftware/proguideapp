@@ -273,3 +273,61 @@
   backdrop-filter: blur(10px);
   border-top: 1px solid rgba(17, 17, 17, 0.08);
 }
+
+/* Premium dark overrides */
+.booking {
+  background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+  color: var(--app-text-high);
+}
+
+.back {
+  background: var(--app-toolbar-bg);
+  color: var(--app-text-high);
+}
+
+.strip-title,
+.icon-item .t,
+.field .label,
+.total-left {
+  color: var(--app-text-mid);
+}
+
+.icon-item,
+.shot,
+.readonly,
+.total {
+  background: var(--app-surface-1);
+  border: 1px solid var(--app-border);
+}
+
+.field input,
+.field textarea,
+.readonly,
+.suggestions,
+.suggestion-item {
+  background: var(--app-surface-2);
+  border-color: var(--app-border);
+  color: var(--app-text-high);
+}
+
+.suggestion-item {
+  border-bottom-color: var(--app-border);
+}
+
+.slider {
+  background: #475569;
+}
+
+.total-right {
+  color: var(--app-brand-1);
+}
+
+.submit {
+  background: var(--app-brand-gradient);
+  box-shadow: 0 14px 28px var(--app-brand-shadow);
+}
+
+.sticky-cta {
+  background: rgba(10, 15, 25, 0.92);
+  border-top: 1px solid var(--app-border);
+}

@@ -206,3 +206,59 @@
   backdrop-filter: blur(10px);
   border-top: 1px solid rgba(17, 17, 17, 0.08);
 }
+
+/* Premium dark overrides */
+.booking {
+  background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+  color: var(--app-text-high);
+}
+
+.back {
+  background: var(--app-toolbar-bg);
+  color: var(--app-text-high);
+}
+
+.summary,
+.total {
+  background: var(--app-surface-1);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.car-title,
+.field .label {
+  color: var(--app-text-high);
+}
+
+.car-city,
+.total .left {
+  color: var(--app-text-mid);
+}
+
+.field input,
+.field textarea,
+.readonly,
+.suggestions,
+.suggestion-item {
+  background: var(--app-surface-2);
+  border-color: var(--app-border);
+  color: var(--app-text-high);
+}
+
+.suggestion-item {
+  border-bottom-color: var(--app-border);
+}
+
+.readonly {
+  color: var(--app-text-mid);
+}
+
+.submit {
+  background: var(--app-brand-gradient);
+  box-shadow: 0 14px 28px var(--app-brand-shadow);
+}
+
+.sticky-cta {
+  background: rgba(10, 15, 25, 0.92);
+  border-top: 1px solid var(--app-border);
+}

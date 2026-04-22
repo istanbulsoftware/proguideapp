@@ -165,3 +165,47 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   font-weight: 700;
 }
+
+/* Premium dark overrides */
+.act {
+  background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+  color: var(--app-text-high);
+}
+
+.header {
+  background: var(--app-toolbar-bg);
+}
+
+.title,
+.name {
+  color: var(--app-text-high);
+}
+
+.hint,
+.sub,
+.rate,
+.empty {
+  color: var(--app-text-mid);
+}
+
+.back-btn,
+.card,
+.load-more {
+  background: var(--app-surface-1);
+  border: 1px solid var(--app-border);
+  color: var(--app-text-high);
+}
+
+.img.has {
+  background-color: var(--app-surface-2);
+}
+
+.price,
+.chev {
+  background: var(--app-surface-2);
+  color: var(--app-text-mid);
+}
+
+.fav-btn {
+  background: var(--app-surface-2);
+}

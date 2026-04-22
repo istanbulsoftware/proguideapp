@@ -42,9 +42,91 @@
 /* Ensure vertical scrolling stays enabled across pages (tabs + lazy routes). */
 ion-content {
   --overflow: auto;
+  --background: radial-gradient(1200px 500px at 100% -10%, rgba(245, 158, 11, 0.14), transparent 60%),
+    radial-gradient(900px 400px at -15% 8%, rgba(96, 165, 250, 0.12), transparent 52%),
+    linear-gradient(180deg, var(--app-surface-1), var(--app-surface-0));
 }
 
 ion-content::part(scroll) {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+body,
+ion-app {
+  color: var(--app-text-high);
+  background: var(--ion-background-color);
+}
+
+ion-toolbar {
+  --background: var(--app-toolbar-bg);
+  --color: var(--app-text-high);
+  --border-color: transparent;
+  backdrop-filter: blur(8px);
+}
+
+ion-card,
+.surface-card {
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-card-shadow);
+}
+
+ion-item {
+  --background: var(--app-item-bg);
+  --border-color: var(--app-item-border);
+  --color: var(--app-text-high);
+}
+
+ion-list {
+  background: transparent;
+}
+
+ion-input,
+ion-textarea,
+ion-select,
+ion-searchbar,
+input,
+textarea,
+select {
+  --background: var(--app-input-bg);
+  --color: var(--app-text-high);
+  --placeholder-color: var(--app-text-low);
+  --border-color: var(--app-border);
+}
+
+ion-searchbar {
+  --box-shadow: 0 0 0 1px var(--app-border);
+  --border-radius: 14px;
+}
+
+ion-button {
+  --border-radius: 14px;
+  --box-shadow: 0 10px 24px rgba(3, 7, 18, 0.45);
+}
+
+ion-button[color="primary"] {
+  --background: var(--app-brand-gradient);
+  --color: #111827;
+}
+
+ion-modal {
+  --backdrop-opacity: 0.55;
+}
+
+ion-modal::part(content) {
+  background: var(--app-modal-bg);
+  color: var(--app-text-high);
+  border: 1px solid var(--app-border);
+}
+
+.swal2-popup {
+  background: var(--app-surface-2) !important;
+  color: var(--app-text-high) !important;
+  border: 1px solid var(--app-border);
+}
+
+.swal2-confirm {
+  background: linear-gradient(95deg, #f59e0b, #f97316) !important;
+  color: #121826 !important;
 }

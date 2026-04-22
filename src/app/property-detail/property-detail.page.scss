@@ -344,3 +344,57 @@
 }
 .lightbox-nav.prev { left: 12px; }
 .lightbox-nav.next { right: 12px; }
+
+/* Premium dark overrides */
+:host {
+  --pink: #f59e0b;
+  --pink2: #f97316;
+  --yellow: #fbbf24;
+  --text: var(--app-text-high);
+}
+
+.pd-page {
+  --background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+  color: var(--app-text-high);
+}
+
+.sheet {
+  background: var(--app-surface-1);
+  box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.34);
+}
+
+.loc,
+.facts,
+.fact ion-icon,
+.desc,
+.summary,
+.detail-card-title,
+.detail-card-text,
+.option-row,
+.price .s {
+  color: var(--app-text-mid);
+}
+
+.title,
+.o-name,
+.price .p,
+.option-row strong {
+  color: var(--app-text-high);
+}
+
+.owner,
+.detail-card {
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.call {
+  background: rgba(96, 165, 250, 0.18);
+  color: #93c5fd;
+}
+
+.cta {
+  background: var(--app-brand-gradient);
+  box-shadow: 0 14px 26px var(--app-brand-shadow);
+}

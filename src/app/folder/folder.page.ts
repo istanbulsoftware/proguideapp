@@ -88,9 +88,19 @@ export class FolderPage implements OnInit, OnDestroy {
 
   textFrom(item: any, field: string) {
     const lang = this.currentLang();
-    const translated = String(item?.translations?.[lang]?.[field] || '').trim();
-    if (translated) return translated;
-    return this.text(item?.[field]);
+    const fromTranslations = resolveLocalizedText(item?.translations?.[lang]?.[field], lang);
+    if (fromTranslations) return fromTranslations;
+
+    const suffix =
+      lang === 'tr' ? 'Tr' :
+      lang === 'en' ? 'En' :
+      lang === 'de' ? 'De' :
+      'Ru';
+    const altKey = `${field}${suffix}`;
+    const fromSuffixed = String(item?.[altKey] || '').trim();
+    if (fromSuffixed) return fromSuffixed;
+
+    return resolveLocalizedText(item?.[field], lang) || String(item?.[field] || '').trim();
   }
 
   ngOnInit() {

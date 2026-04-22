@@ -54,7 +54,7 @@ export class PropertyDetailPage {
       },
       error: (err) => {
         this.loading = false;
-        this.error = err?.error?.error?.message || 'Emlak yüklenemedi.';
+        this.error = err?.error?.error?.message || 'Emlak yuklenemedi.';
       },
     });
   }
@@ -185,9 +185,9 @@ export class PropertyDetailPage {
 
   currencySymbol(c?: string) {
     const cur = String(c || 'TRY').toUpperCase();
-    if (cur === 'TRY') return '₺';
+    if (cur === 'TRY') return '\u20BA';
     if (cur === 'USD') return '$';
-    if (cur === 'EUR') return '€';
+    if (cur === 'EUR') return '\u20AC';
     return cur;
   }
 
@@ -199,7 +199,7 @@ export class PropertyDetailPage {
   }
 
   locationText(it: any) {
-    const city = String(it?.city || '').trim() || 'Şehir';
+    const city = String(it?.city || '').trim() || 'Sehir';
     const town = String(it?.town || '').trim();
     return town ? `${town} / ${city}` : city;
   }

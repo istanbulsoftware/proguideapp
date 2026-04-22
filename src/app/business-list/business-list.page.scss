@@ -178,3 +178,52 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
   font-weight: 700;
 }
+
+/* Premium dark overrides */
+.biz {
+  background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+  color: var(--app-text-high);
+}
+
+.header {
+  background: var(--app-toolbar-bg);
+}
+
+.title,
+.name {
+  color: var(--app-text-high);
+}
+
+.sub,
+.rate {
+  color: var(--app-text-mid);
+}
+
+.back-btn,
+.badge,
+.card,
+.load-more {
+  background: var(--app-surface-1);
+  border: 1px solid var(--app-border);
+  color: var(--app-text-high);
+}
+
+.badge.active {
+  background: var(--app-brand-gradient);
+  color: #fff;
+  border-color: transparent;
+}
+
+.img.has {
+  background-color: var(--app-surface-2);
+}
+
+.type,
+.chev {
+  background: var(--app-surface-2);
+  color: var(--app-text-mid);
+}
+
+.fav-btn {
+  background: var(--app-surface-2);
+}

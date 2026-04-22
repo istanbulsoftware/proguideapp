@@ -1014,3 +1014,97 @@ input[type='number'].value-input {
     grid-auto-columns: 44%;
   }
 }
+
+/* Premium dark overrides */
+@media (prefers-color-scheme: dark) {
+  .home {
+    background: linear-gradient(180deg, #070c15 0%, #0b1423 100%);
+    color: var(--app-text-high);
+  }
+
+  .topbar {
+    background: rgba(8, 13, 22, 0.88);
+    border-bottom-color: var(--app-border);
+  }
+
+  .location-title,
+  .section-title,
+  .nearby-title,
+  .activity-title,
+  .value-input,
+  .value,
+  .modal-title,
+  .item-title,
+  .car-picked {
+    color: var(--app-text-high);
+  }
+
+  .location-sub,
+  .section-note,
+  .nearby-sub,
+  .city-empty,
+  .modal-empty,
+  .modal-loading,
+  .modal-debug,
+  .item-sub,
+  .item-right {
+    color: var(--app-text-mid);
+  }
+
+  .chip,
+  .card-box,
+  .transfer-card,
+  .category-card,
+  .nearby-card,
+  .activity-card,
+  .city-card,
+  .modal-wrap,
+  .modal-item,
+  .panel-city,
+  .panel-district,
+  .location-label {
+    background: var(--app-surface-1);
+    border-color: var(--app-border);
+    color: var(--app-text-high);
+  }
+
+  .panel-header {
+    border-bottom-color: var(--app-border);
+  }
+
+  .panel-close,
+  .modal-close,
+  .car-back,
+  .chip-small,
+  .item-icon {
+    background: var(--app-surface-2);
+    color: var(--app-text-high);
+  }
+
+  .modal-search {
+    border-color: rgba(96, 165, 250, 0.7);
+    background: var(--app-surface-2);
+  }
+
+  .modal-input {
+    background: transparent;
+    color: var(--app-text-high);
+  }
+
+  .modal-item {
+    border-bottom-color: var(--app-border);
+  }
+
+  .panel-empty,
+  .city-name,
+  .label,
+  .list-sub,
+  .value span {
+    color: var(--app-text-mid);
+  }
+
+  .nearby-bookmark {
+    background: rgba(15, 23, 38, 0.9);
+    color: var(--app-text-high);
+  }
+}

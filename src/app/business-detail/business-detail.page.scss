@@ -783,3 +783,128 @@
 .lightbox-nav.next {
   right: 10px;
 }
+
+/* Premium dark overrides */
+:host {
+  --pink: #f59e0b;
+  --pink2: #f97316;
+  --yellow: #fbbf24;
+  --text: var(--app-text-high);
+  --muted: var(--app-text-low);
+  --line: var(--app-border);
+  --soft: var(--app-surface-2);
+}
+
+.td-page {
+  --background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+  color: var(--app-text-high);
+}
+
+.td-toolbar {
+  --background: var(--app-toolbar-bg);
+  --color: var(--app-text-high);
+  border-bottom: 1px solid var(--app-border);
+  backdrop-filter: blur(12px);
+}
+
+.top-ico ion-icon {
+  color: var(--app-text-high);
+}
+
+.title,
+.photos-title,
+.video-title,
+.rate-title,
+.dist-title,
+.others-title,
+.rec-title,
+.score,
+.r-name,
+.mini-title,
+.pickup-title,
+.info-label {
+  color: var(--app-text-high);
+}
+
+.meta,
+.desc-kicker,
+.desc-loc,
+.desc p,
+.desc-rich,
+.price-left,
+.info-value,
+.rev,
+.r-text,
+.r-date,
+.pickup-sub,
+.dist-row .n,
+.dist-row .t {
+  color: var(--app-text-mid);
+}
+
+.chip {
+  color: var(--app-text-mid);
+}
+
+.btn-soft,
+.comment-btn {
+  background: var(--app-surface-2);
+  border: 1px solid var(--app-border);
+  color: var(--app-text-high);
+}
+
+.video-block,
+.info-grid,
+.price-row,
+.rate-block {
+  border-top: 1px solid var(--app-border);
+}
+
+.info-ico,
+.pickup-ico {
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.pickup {
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-1);
+}
+
+.pickup-badge {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+.now {
+  color: var(--app-brand-1);
+}
+
+.old {
+  color: var(--app-text-low);
+}
+
+.photo {
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34);
+}
+
+.sticky-cta {
+  background: rgba(10, 15, 25, 0.92);
+  border-top: 1px solid var(--app-border);
+}
+
+.reserve-btn,
+.watch-btn,
+.go {
+  background: var(--app-brand-gradient);
+  box-shadow: 0 14px 28px var(--app-brand-shadow);
+}
+
+.mini-card {
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-1);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+}
+
+.mini-price {
+  color: var(--app-text-high);
+}

@@ -152,3 +152,41 @@ ion-segment {
   color: #667085;
   padding: 10px 4px;
 }
+
+/* Premium dark overrides */
+.support {
+  --background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+}
+
+.card,
+.ticket {
+  background: var(--app-surface-1);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card-title,
+.subject,
+.input {
+  color: var(--app-text-high);
+}
+
+.label,
+.meta,
+.body,
+.hint,
+.empty {
+  color: var(--app-text-mid);
+}
+
+.input {
+  background: var(--app-surface-2);
+  border-color: var(--app-border);
+}
+
+.lang-select {
+  --placeholder-color: var(--app-text-mid);
+  --color: var(--app-text-high);
+  border-color: var(--app-border);
+  background: var(--app-surface-2);
+}

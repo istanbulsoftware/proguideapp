@@ -1,5 +1,13 @@
 .cv {
-  --background: #ffffff;
+  --background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+  color: var(--app-text-high);
+}
+
+.cv-toolbar {
+  --background: var(--app-toolbar-bg);
+  --color: var(--app-text-high);
+  border-bottom: 1px solid var(--app-border);
+  backdrop-filter: blur(12px);
 }
 
 .loading,
@@ -9,6 +17,10 @@
   font-size: 13px;
 }
 
+.loading {
+  color: var(--app-text-mid);
+}
+
 .error {
   color: #c62828;
   font-weight: 700;
@@ -16,8 +28,43 @@
 
 .body {
   padding: 14px;
-  color: #1a1a1a;
+  color: var(--app-text-mid);
   line-height: 1.6;
   font-size: 14px;
+  background: var(--app-surface-1);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  margin: 12px;
 }
 
+.body ::ng-deep h1,
+.body ::ng-deep h2,
+.body ::ng-deep h3,
+.body ::ng-deep h4,
+.body ::ng-deep h5,
+.body ::ng-deep h6,
+.body ::ng-deep strong {
+  color: var(--app-text-high);
+}
+
+.body ::ng-deep p,
+.body ::ng-deep li,
+.body ::ng-deep span,
+.body ::ng-deep div {
+  color: var(--app-text-mid);
+}
+
+.body ::ng-deep a {
+  color: #93c5fd;
+}
+
+.body ::ng-deep table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.body ::ng-deep th,
+.body ::ng-deep td {
+  border: 1px solid var(--app-border);
+  padding: 8px;
+}

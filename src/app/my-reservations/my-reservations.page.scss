@@ -117,3 +117,33 @@
   color: #c62828;
   font-weight: 700;
 }
+
+/* Premium dark overrides */
+.resv {
+  background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+  color: var(--app-text-high);
+}
+
+.title,
+.name,
+.code {
+  color: var(--app-text-high);
+}
+
+.meta,
+.status,
+.hint,
+.empty {
+  color: var(--app-text-mid);
+}
+
+.tab {
+  background: var(--app-surface-2);
+  color: var(--app-text-mid);
+}
+
+.card {
+  background: var(--app-surface-1);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+}

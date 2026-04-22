@@ -255,3 +255,58 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Premium dark overrides */
+:host {
+  --ink: var(--app-text-high);
+  --pink: #f59e0b;
+  --pink2: #f97316;
+}
+
+.rb-page {
+  --background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+}
+
+.sheet {
+  background: var(--app-surface-1);
+  box-shadow: 0 -18px 34px rgba(0, 0, 0, 0.35);
+}
+
+.sheet-sub,
+.hint,
+.important-text {
+  color: var(--app-text-mid);
+}
+
+.input,
+.pax-box,
+.pax-btn,
+.suggestions,
+.suggestion-item {
+  background: var(--app-surface-2);
+  border-color: var(--app-border);
+  color: var(--app-text-high);
+}
+
+.pax-btn {
+  color: var(--app-text-mid);
+}
+
+.suggestion-item {
+  border-bottom-color: var(--app-border);
+}
+
+.important {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.submit {
+  background: var(--app-brand-gradient);
+  box-shadow: 0 16px 30px var(--app-brand-shadow);
+}
+
+.sticky-cta {
+  background: rgba(10, 15, 25, 0.92);
+  border-top: 1px solid var(--app-border);
+}

@@ -131,3 +131,45 @@
   padding: 11px 12px;
   box-shadow: 0 12px 24px var(--app-brand-shadow);
 }
+
+/* Premium dark overrides */
+.support-detail {
+  --background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+}
+
+.card {
+  background: var(--app-surface-1);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.subject,
+.bubble-text,
+.reply-input {
+  color: var(--app-text-high);
+}
+
+.meta,
+.bubble-label,
+.bubble-time {
+  color: var(--app-text-mid);
+}
+
+.user-bubble {
+  background: rgba(96, 165, 250, 0.18);
+  color: var(--app-text-high);
+}
+
+.admin-bubble {
+  background: rgba(34, 197, 94, 0.2);
+  color: #dcfce7;
+}
+
+.reply-box {
+  border-bottom-color: var(--app-border);
+}
+
+.reply-input {
+  background: var(--app-surface-2);
+  border-color: var(--app-border);
+}

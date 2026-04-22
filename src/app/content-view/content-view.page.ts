@@ -37,8 +37,6 @@ export class ContentViewPage {
 
     this.http.get(`${this.apiBase}/contents/${encodeURIComponent(slug)}`, { params }).subscribe({
       next: (resp: any) => {
-        console.log(resp);
-        
         const item = resp?.data?.item || {};
         const firstItem = (item?.items || [])[0] || {};
 

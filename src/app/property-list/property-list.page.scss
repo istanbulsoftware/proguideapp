@@ -164,3 +164,48 @@
   font-weight: 700;
 }
 
+/* Premium dark overrides */
+.prop {
+  background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+  color: var(--app-text-high);
+}
+
+.header {
+  background: var(--app-toolbar-bg);
+}
+
+.title,
+.name,
+.price {
+  color: var(--app-text-high);
+}
+
+.hint,
+.sub,
+.empty {
+  color: var(--app-text-mid);
+}
+
+.back-btn,
+.badge,
+.card,
+.load-more {
+  background: var(--app-surface-1);
+  border: 1px solid var(--app-border);
+  color: var(--app-text-high);
+}
+
+.badge.active {
+  background: var(--app-brand-gradient);
+  border-color: transparent;
+}
+
+.img.has {
+  background-color: var(--app-surface-2);
+}
+
+.pill,
+.chev {
+  background: var(--app-surface-2);
+  color: var(--app-text-mid);
+}

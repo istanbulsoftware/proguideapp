@@ -151,3 +151,41 @@
   margin-top: 14px;
   padding: 10px 8px;
 }
+
+/* Premium dark overrides */
+@media (prefers-color-scheme: dark) {
+  .acc {
+    --background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+  }
+
+  .title,
+  .name,
+  .row-btn {
+    color: var(--app-text-high);
+  }
+
+  .mail,
+  .hint,
+  .lang-row ion-label,
+  .arrow {
+    color: var(--app-text-mid);
+  }
+
+  .lang-row,
+  .profile-card,
+  .row-btn {
+    background: var(--app-surface-1);
+    border: 1px solid var(--app-border);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+  }
+
+  .lang-row ion-select {
+    --placeholder-color: var(--app-text-mid);
+    color: var(--app-brand-1);
+  }
+
+  .avatar {
+    border-color: var(--app-border);
+    background: rgba(245, 158, 11, 0.14);
+  }
+}

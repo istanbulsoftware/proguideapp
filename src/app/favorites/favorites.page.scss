@@ -107,3 +107,34 @@ ion-segment-button {
   color: #667085;
   font-size: 13px;
 }
+
+/* Premium dark overrides */
+.fav {
+  --background: linear-gradient(180deg, var(--app-surface-1) 0%, var(--app-surface-0) 100%);
+}
+
+.title,
+.name {
+  color: var(--app-text-high);
+}
+
+.hint,
+.sub,
+.empty {
+  color: var(--app-text-mid);
+}
+
+ion-segment,
+.card {
+  background: var(--app-surface-1);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+
+.img {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(96, 165, 250, 0.2));
+}
+
+.fav-off {
+  background: var(--app-surface-2);
+}
